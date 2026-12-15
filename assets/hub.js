@@ -1,9 +1,8 @@
 /* StevenVsUniverse category hub.
 
-   Only entries with live: true and a real href are shown.
-   To add a branch later, set live to true and set href to a real page.
-   Open index.html?preview=all to see Music, Fitness, Family, and Travel
-   before they are public. Their drawings live in assets/planet-art.js.
+   All five worlds are on the homepage. A world with live: true and a real
+   href opens that page. The others glide to center and show Coming soon.
+   Artwork is assets/planet-<id>.webp (512) and planet-<id>-256.webp.
 
    POSE maps a moment to a photo. Change the names to retarget them.
    Photos live in assets/ and are stacked in index.html (data-pose).
@@ -11,6 +10,34 @@
      up    = steven-up.webp     facing camera, looking straight up
      think = steven-think.webp  looking up-right, hand on chin
 */
+var PLANET_FILES = {
+  travel: {
+    w: 505,
+    h: 512,
+    alt: "A globe with an airplane, a suitcase, a map, and destination pins"
+  },
+  family: {
+    w: 512,
+    h: 470,
+    alt: "A floating island with a glowing heart, a house, and a family"
+  },
+  games: {
+    w: 501,
+    h: 512,
+    alt: "A voxel planet with a game controller, a castle, and a question block"
+  },
+  music: {
+    w: 512,
+    h: 512,
+    alt: "A purple planet with a guitar, a keyboard, drums, and headphones"
+  },
+  fitness: {
+    w: 512,
+    h: 506,
+    alt: "A rock planet with dumbbells, a kettlebell, and a red ring"
+  }
+};
+
 var POSE = {
   idle: "ooh",
   pointerLeft: "ooh",
@@ -60,13 +87,6 @@ var POSE = {
   var nav = document.getElementById("planets");
   if (!nav) return;
 
-  var previewAll = false;
-  try {
-    previewAll = new URLSearchParams(window.location.search).get("preview") === "all";
-  } catch (error) {
-    previewAll = false;
-  }
-
   var shown = CATEGORIES.slice();
 
   var arcRank = { travel: 0, family: 1, games: 2, music: 3, fitness: 4 };
@@ -104,10 +124,18 @@ var POSE = {
     planet.style.setProperty("--i", String(index));
     planet.dataset.side = index < mid - 0.01 ? "left" : index > mid + 0.01 ? "right" : "center";
 
+    var artInfo = PLANET_FILES[category.id];
     var art = document.createElement("span");
     art.className = "planet-art";
-    art.setAttribute("aria-hidden", "true");
-    art.innerHTML = (window.PLANET_ART && PLANET_ART[category.id]) || "";
+    var img = document.createElement("img");
+    img.alt = artInfo.alt;
+    img.src = "assets/planet-" + category.id + ".webp";
+    img.srcset = "assets/planet-" + category.id + "-256.webp 256w, assets/planet-" + category.id + ".webp 512w";
+    img.sizes = "(max-width: 760px) 64px, 146px";
+    img.width = artInfo.w;
+    img.height = artInfo.h;
+    img.decoding = "async";
+    art.appendChild(img);
 
     var copy = document.createElement("span");
     copy.className = "planet-copy";
