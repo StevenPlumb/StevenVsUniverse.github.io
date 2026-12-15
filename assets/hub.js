@@ -8,8 +8,8 @@
    POSE maps a moment to a photo. Change the names to retarget them.
    Photos live in assets/ and are stacked in index.html (data-pose).
      ooh   = steven-ooh.webp    looking up-left, lips pursed
+     up    = steven-up.webp     facing camera, looking straight up
      think = steven-think.webp  looking up-right, hand on chin
-     laugh = steven-laugh.webp  looking up, laughing
 */
 var POSE = {
   idle: "ooh",
@@ -211,8 +211,13 @@ var POSE = {
     if (!planet || poseLocked) return;
     gazing = planet;
     var side = planet.dataset.side || "center";
-    setPose("ooh");
-    setMirror(side === "right");
+    if (side === "center") {
+      setPose("up");
+      setMirror(false);
+    } else {
+      setPose("ooh");
+      setMirror(side === "right");
+    }
 
     if (reduce) return;
 
@@ -233,7 +238,7 @@ var POSE = {
   function lookStraightUp() {
     gazing = null;
     setMirror(false);
-    setPose("ooh");
+    setPose("up");
     if (reduce) {
       tilt.classList.remove("is-gazing");
       tilt.style.transform = "";
