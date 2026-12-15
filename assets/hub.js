@@ -200,17 +200,23 @@ var POSE = {
   }
 })();
 
-/* Place the five worlds on an ellipse over Steven's face.
-   Games is the top. Family and Music sit on the shoulders of the arch.
-   Travel and Fitness land at the outer ends, beside the head.
-   The ellipse is centered on the face line (see FACE in the look script),
-   not on the cutout's bounding box. */
+/* Place the five worlds on an arch around a smaller portrait.
+   Desktop: Games crowns the arch, Travel and Fitness sit beside the head
+   with clear space, and nothing covers hair or face.
+   Phone: a shallow arch above the head. The photo is anchored so the hoodie
+   runs off the bottom and the side edges stay outside the screen.
+   The ellipse is centered on the face line (FACE in the look script). */
 (function () {
-  var ANGLES = { travel: 174, family: 130, games: 90, music: 50, fitness: 6 };
-  /* Idle ooh hair, as a fraction of the photo, used so the arch clears the hair. */
-  var HAIR_LEFT = 0.33;
-  var HAIR_RIGHT = 0.94;
-  var FACE_IDLE = 0.48;
+  /* Widest idle-hair extent, as a fraction of the photo. */
+  var HAIR_LEFT = 0.30;
+  var HAIR_RIGHT = 0.98;
+
+  function place(planet, x, y) {
+    var art = planet.querySelector(".planet-art");
+    var ah = art && art.offsetHeight > 8 ? art.offsetHeight : 80;
+    planet.style.left = (x - planet.offsetWidth / 2) + "px";
+    planet.style.top = (y - ah / 2) + "px";
+  }
 
   function layoutArc() {
     var scene = document.querySelector(".hero-scene");
@@ -221,74 +227,118 @@ var POSE = {
     if (!scene || !portrait || !figure || !planets.length) return;
 
     var narrow = window.matchMedia("(max-width: 760px)").matches;
-    var short = window.innerHeight <= 700;
-    var art = narrow ? 76 : short ? 136 : 168;
-    var col = narrow ? 86 : short ? 150 : 184;
+    if (narrow) layoutPhone(scene, portrait, figure, note, planets);
+    else layoutDesk(scene, portrait, figure, note, planets);
+  }
+
+  function layoutPhone(scene, portrait, figure, note, planets) {
+    var sceneBox = scene.getBoundingClientRect();
+    var art = 74;
+    var col = 76;
     scene.style.setProperty("--planet-size", art + "px");
     scene.style.setProperty("--planet-col", col + "px");
 
-    var sceneBox = scene.getBoundingClientRect();
-    var figureBox = figure.getBoundingClientRect();
     var noteBottom = note ? note.getBoundingClientRect().bottom : sceneBox.top + 8;
-    var artBox = planets[0].querySelector(".planet-art");
-    var artH = art * 0.9;
-    if (artBox && artBox.getBoundingClientRect().height > 20) {
-      artH = artBox.getBoundingClientRect().height;
+    var margin = 8;
+    var slot = (sceneBox.width - margin * 2) / planets.length;
+    var lifts = { travel: 0, family: 22, games: 40, music: 22, fitness: 0 };
+    var order = { travel: 0, family: 1, games: 2, music: 3, fitness: 4 };
+    var base = (noteBottom - sceneBox.top) + 46 + art * 0.45;
+    Array.prototype.forEach.call(planets, function (planet) {
+      var i = order[planet.dataset.cat];
+      if (i == null) i = 2;
+      var x = margin + slot * (i + 0.5);
+      var y = base - (lifts[planet.dataset.cat] || 0);
+      place(planet, x, y);
+    });
+
+    var lowest = noteBottom;
+    Array.prototype.forEach.call(planets, function (planet) {
+      var box = planet.getBoundingClientRect();
+      if (box.bottom > lowest) lowest = box.bottom;
+    });
+    var hairTop = lowest + 12;
+    var width = Math.ceil(sceneBox.width * 1.55);
+    var height = Math.ceil(width * (760 / 690));
+    var figureTop = figure.getBoundingClientRect().top;
+    var topInFigure = hairTop - figureTop;
+    var sceneBottom = Math.max(sceneBox.bottom, window.innerHeight);
+    if (hairTop + height < sceneBottom + 80) {
+      height = Math.ceil(sceneBottom + 80 - hairTop);
+      width = Math.ceil(height * (690 / 760));
     }
-    var topPad = narrow ? 4 : 18;
-    var copyH = planets[0].querySelector(".planet-copy");
-    var labelH = copyH && copyH.offsetHeight > 8 ? copyH.offsetHeight : (narrow ? 28 : 36);
-    var gap = narrow ? 16 : 14;
-    var desiredHair = noteBottom + topPad + artH + labelH + gap;
-    var drop = Math.max(0, desiredHair - figureBox.top);
-    portrait.style.setProperty("--head-drop", drop.toFixed(1) + "px");
+    portrait.style.width = width + "px";
+    portrait.style.height = height + "px";
+    portrait.style.top = topInFigure.toFixed(1) + "px";
+    portrait.style.bottom = "auto";
+  }
+
+  function layoutDesk(scene, portrait, figure, note, planets) {
+    var sceneBox = scene.getBoundingClientRect();
+    var short = window.innerWidth < 1100 || window.innerHeight <= 700;
+    var art = short ? 118 : 150;
+    var col = short ? 132 : 168;
+    scene.style.setProperty("--planet-size", art + "px");
+    scene.style.setProperty("--planet-col", col + "px");
+
+    var noteBottom = note ? note.getBoundingClientRect().bottom : sceneBox.top + 8;
+    var gamesPlanet = scene.querySelector('.planet[data-cat="games"]') || planets[0];
+    var labelH = 36;
+    var copy = gamesPlanet.querySelector(".planet-copy");
+    if (copy && copy.offsetHeight > 8) labelH = copy.offsetHeight;
+    var artH = art * 0.9;
+    var sample = gamesPlanet.querySelector(".planet-art");
+    if (sample && sample.getBoundingClientRect().height > 20) {
+      artH = sample.getBoundingClientRect().height;
+    }
+
+    var gap = short ? 28 : 24;
+    var archDrop = short ? 28 : 36;
+    var hairTopView = noteBottom + 8 + artH + labelH + archDrop;
+    var visible = Math.max(220, window.innerHeight - hairTopView - 4);
+    var portraitH = visible / 0.62;
+    var figureTop = figure.getBoundingClientRect().top;
+    portrait.style.width = "auto";
+    portrait.style.height = portraitH.toFixed(1) + "px";
+    portrait.style.top = (hairTopView - figureTop).toFixed(1) + "px";
+    portrait.style.bottom = "auto";
 
     var head = portrait.getBoundingClientRect();
-    var cx = sceneBox.width / 2;
-    var eyeFrac = narrow ? 0.2 : 0.22;
-    var eyeY = head.top + head.height * eyeFrac - sceneBox.top;
+    var hairL = head.left + head.width * HAIR_LEFT - sceneBox.left;
+    var hairR = head.left + head.width * HAIR_RIGHT - sceneBox.left;
+    var hairT = head.top + head.height * 0.01 - sceneBox.top;
+    var eyeY = head.top + head.height * 0.30 - sceneBox.top;
     var half = art / 2;
-    var margin = narrow ? 2 : 6;
-    var sideGap = narrow ? 8 : 22;
-    var hairReach = Math.max(FACE_IDLE - HAIR_LEFT, HAIR_RIGHT - FACE_IDLE) * head.width;
-    var rxNeed = hairReach + half * 0.72 + sideGap;
-    var maxRx = Math.min(cx - half - margin, sceneBox.width - cx - half - margin);
-    var rx = Math.max(half + 8, Math.min(rxNeed, maxRx));
+    var colW = col;
 
-    var gamesCenter = noteBottom + topPad + artH / 2 - sceneBox.top;
-    var ry = eyeY - gamesCenter;
-    if (ry < (narrow ? 48 : 90)) ry = narrow ? 48 : 90;
-    var maxRy = eyeY - (noteBottom - sceneBox.top) - half;
-    if (maxRy > 24) ry = Math.min(ry, maxRy);
-    /* Keep the lowest planets, including their labels, inside the viewport
-       without stacking them on the ones above. */
-    var lowSin = Math.sin(6 * Math.PI / 180);
-    var lowestRoom = window.innerHeight - sceneBox.top - (narrow ? 20 : 30) - half - gamesCenter;
-    if (lowestRoom > 36) {
-      ry = Math.min(ry, lowestRoom / Math.max(0.25, 1 - lowSin));
-    }
+    var gamesY = hairT - gap - labelH - artH / 2;
+    var minGamesY = (noteBottom - sceneBox.top) + 6 + artH / 2;
+    if (gamesY < minGamesY) gamesY = minGamesY;
+    var sideY = Math.min(eyeY, window.innerHeight - sceneBox.top - labelH - artH / 2 - 8);
+    if (sideY < gamesY + artH) sideY = gamesY + artH + 24;
 
-    var angles = narrow
-      ? { travel: 156, family: 128, games: 90, music: 52, fitness: 24 }
-      : short
-        ? { travel: 172, family: 124, games: 90, music: 56, fitness: 8 }
-        : ANGLES;
-    planets.forEach(function (planet) {
-      var deg = angles[planet.dataset.cat];
-      if (deg == null) deg = 90;
-      var rad = deg * Math.PI / 180;
-      var artEl = planet.querySelector(".planet-art");
-      var ah = artEl && artEl.offsetHeight > 8 ? artEl.offsetHeight : artH;
-      var label = planet.querySelector(".planet-copy");
-      var labelBelow = label && label.offsetHeight > 4 ? label.offsetHeight + 6 : 24;
-      var x = cx + rx * Math.cos(rad);
-      var y = eyeY - ry * Math.sin(rad);
-      x = Math.max(half + margin, Math.min(sceneBox.width - half - margin, x));
-      var minY = (noteBottom - sceneBox.top) + topPad + ah / 2;
-      var maxY = window.innerHeight - sceneBox.top - labelBelow - ah / 2;
-      y = Math.max(minY, Math.min(maxY, y));
-      planet.style.left = (x - planet.offsetWidth / 2) + "px";
-      planet.style.top = (y - ah / 2) + "px";
+    var familyX = hairL - gap - half;
+    var musicX = hairR + gap + half;
+    var travelX = familyX - colW - 10;
+    var fitnessX = musicX + colW + 10;
+    var minX = half + 6;
+    var maxX = sceneBox.width - half - 6;
+    travelX = Math.max(minX, travelX);
+    fitnessX = Math.min(maxX, fitnessX);
+    familyX = Math.max(travelX + colW * 0.92, Math.min(familyX, hairL - gap - half));
+    musicX = Math.min(fitnessX - colW * 0.92, Math.max(musicX, hairR + gap + half));
+
+    var midY = gamesY + (sideY - gamesY) * 0.55;
+    var spots = {
+      games: { x: sceneBox.width / 2, y: gamesY },
+      family: { x: familyX, y: midY },
+      music: { x: musicX, y: midY },
+      travel: { x: travelX, y: sideY },
+      fitness: { x: fitnessX, y: sideY }
+    };
+    Array.prototype.forEach.call(planets, function (planet) {
+      var spot = spots[planet.dataset.cat] || spots.games;
+      place(planet, spot.x, spot.y);
     });
   }
 
@@ -308,7 +358,7 @@ var POSE = {
    photo's width. The cutouts are asymmetric, so the portrait shifts until
    that point is on the arch's center line. */
 (function () {
-  var FACE = { ooh: 0.48, up: 0.58, think: 0.47 };
+  var FACE = { ooh: 0.575, up: 0.58, think: 0.47 };
   var tilt = document.getElementById("head-tilt");
   var portrait = document.getElementById("portrait");
   if (!tilt || !portrait) return;

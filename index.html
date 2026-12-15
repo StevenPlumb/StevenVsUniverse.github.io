@@ -125,14 +125,13 @@ body.hub-page *::after {
 }
 
 .portrait {
-  --face: 0.48;
-  --head-drop: 0px;
+  --face: 0.575;
   position: absolute;
   left: 50%;
-  top: var(--head-drop);
+  top: 0;
   z-index: 2;
-  height: 150%;
   width: auto;
+  height: 70%;
   max-width: none;
   aspect-ratio: 690 / 760;
   transform: translateX(calc(var(--face) * -100%));
@@ -200,6 +199,7 @@ body.hub-page *::after {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  max-width: 100%;
 }
 
 .planet-name {
@@ -390,9 +390,9 @@ html.hub-intro .planet {
   .portrait,
   html.hub-intro .portrait,
   html.hub-ready .portrait {
-    top: var(--head-drop, 0px);
+    top: auto;
     bottom: auto;
-    width: min(230px, 60vw);
+    width: auto;
     height: auto;
     max-width: none;
     transform: translateX(calc(var(--face) * -100%));
