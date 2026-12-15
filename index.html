@@ -163,9 +163,100 @@ body.hub-page *::after {
   color: #d5e4ff;
 }
 
-.planet:hover .orb,
-.planet:focus-visible .orb {
-  transform: scale(1.06);
+.planet-art {
+  width: 92px;
+  height: 92px;
+  display: block;
+  flex: 0 0 auto;
+  filter: drop-shadow(0 0 8px rgba(110, 162, 255, 0.75)) drop-shadow(0 0 14px rgba(244, 63, 86, 0.28));
+  transition: transform 0.2s ease;
+}
+
+.planet-art svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.planet[data-cat="family"] .planet-art {
+  filter: drop-shadow(0 0 8px rgba(244, 63, 86, 0.7)) drop-shadow(0 0 14px rgba(142, 182, 255, 0.35));
+}
+
+.art-games {
+  animation: planet-bob 4.8s ease-in-out infinite;
+}
+
+.art-games .twinkle {
+  animation: planet-twinkle 2.4s ease-in-out infinite;
+}
+
+.art-music .orbit-spin {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: planet-spin 16s linear infinite;
+}
+
+.art-fitness .barbell {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: planet-bob 3.8s ease-in-out infinite;
+}
+
+.art-family {
+  animation: planet-bob 4.2s ease-in-out infinite;
+}
+
+.art-travel .needle {
+  transform-box: view-box;
+  transform-origin: center;
+  animation: planet-sway 4.6s ease-in-out infinite;
+}
+
+.planet:hover .planet-art,
+.planet:focus-visible .planet-art {
+  transform: scale(1.1);
+}
+
+.stage.is-preview {
+  width: min(880px, 100%);
+  height: 700px;
+}
+
+.stage.is-preview .portrait,
+.stage.is-preview .planet {
+  top: 50%;
+}
+
+.stage.is-preview .orbit {
+  display: none;
+}
+
+.preview-note {
+  margin: 8px auto 0;
+  max-width: 640px;
+  text-align: center;
+  color: #d5e4ff;
+  font-size: 14px;
+}
+
+@keyframes planet-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes planet-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.2; }
+}
+
+@keyframes planet-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes planet-sway {
+  0%, 100% { transform: rotate(-14deg); }
+  50% { transform: rotate(14deg); }
 }
 
 .planet:focus-visible {
@@ -264,6 +355,11 @@ html.hub-intro .orbit {
     transform: none;
   }
 
+  .stage.is-preview {
+    height: auto;
+    width: 100%;
+  }
+
   .planet,
   html.hub-intro .planet,
   html.hub-ready .planet {
@@ -281,6 +377,8 @@ html.hub-intro .orbit {
     border: 1px solid #35527b;
     border-radius: 16px;
   }
+
+  .planet-art { width: 72px; height: 72px; }
 
   html.hub-intro .portrait {
     animation: rise-in 0.55s ease both;
@@ -305,6 +403,21 @@ html.hub-intro .orbit {
 
   .pose { transition: none; }
   .head-tilt { transform: none !important; }
+
+  .planet-art,
+  .planet-art *,
+  .art-games,
+  .art-family,
+  .art-fitness .barbell,
+  .art-music .orbit-spin,
+  .art-travel .needle {
+    animation: none !important;
+  }
+
+  .planet:hover .planet-art,
+  .planet:focus-visible .planet-art {
+    transform: none;
+  }
 }
 </style>
 <script>
@@ -354,9 +467,10 @@ html.hub-intro .orbit {
     <h1>Chase The <span>Challenge</span></h1>
   </div>
 
-  <!-- Planets come from CATEGORIES in assets/hub.js. Set live: true to show another branch.
-       Head poses are steven-ooh.webp, steven-think.webp, and steven-laugh.webp.
-       Which pose shows when is the POSE map at the top of assets/hub.js. -->
+  <p class="preview-note" id="preview-note" hidden>Preview of every branch. Only Games is on the public homepage.</p>
+  <!-- Planets come from CATEGORIES in assets/hub.js. Set live: true and a real href to show a branch.
+       index.html?preview=all shows Music, Fitness, Family, and Travel too.
+       Drawings are in assets/planet-art.js. Poses are the POSE map in assets/hub.js. -->
   <div class="stage">
     <div class="orbit" aria-hidden="true"></div>
     <div class="portrait" id="portrait">
@@ -396,6 +510,7 @@ html.hub-intro .orbit {
   <p>© 2026 StevenVsUniverse</p>
 </footer>
 
+<script src="assets/planet-art.js"></script>
 <script src="assets/hub.js"></script>
 </body>
 </html>

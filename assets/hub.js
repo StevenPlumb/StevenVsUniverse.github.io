@@ -1,9 +1,9 @@
 /* StevenVsUniverse category hub.
 
-   Only entries with live: true are shown.
-   To add a branch later, copy one of the hidden entries,
-   set live to true, and set href to a real page or profile.
-   Music, Fitness, Family, and Travel stay hidden until then.
+   Only entries with live: true and a real href are shown.
+   To add a branch later, set live to true and set href to a real page.
+   Open index.html?preview=all to see Music, Fitness, Family, and Travel
+   before they are public. Their drawings live in assets/planet-art.js.
 
    POSE maps a moment to a photo. Change the names to retarget them.
    Photos live in assets/ and are stacked in index.html (data-pose).
@@ -25,7 +25,6 @@ var POSE = {
       name: "Games",
       brand: "StevenVsGames",
       href: "games.html",
-      icon: "\uD83C\uDFAE",
       live: true
     },
     {
@@ -33,7 +32,6 @@ var POSE = {
       name: "Music",
       brand: "StevenVsMusic",
       href: "",
-      icon: "\uD83C\uDFB5",
       live: false
     },
     {
@@ -41,7 +39,6 @@ var POSE = {
       name: "Fitness",
       brand: "Fitness",
       href: "",
-      icon: "\uD83D\uDCAA",
       live: false
     },
     {
@@ -49,7 +46,6 @@ var POSE = {
       name: "Family",
       brand: "Family",
       href: "",
-      icon: "\uD83C\uDFE0",
       live: false
     },
     {
@@ -57,7 +53,6 @@ var POSE = {
       name: "Travel",
       brand: "Travel",
       href: "",
-      icon: "\u2708\uFE0F",
       live: false
     }
   ];
@@ -65,33 +60,53 @@ var POSE = {
   var nav = document.getElementById("planets");
   if (!nav) return;
 
-  var live = CATEGORIES.filter(function (category) {
+  var previewAll = false;
+  try {
+    previewAll = new URLSearchParams(window.location.search).get("preview") === "all";
+  } catch (error) {
+    previewAll = false;
+  }
+
+  var shown = CATEGORIES.filter(function (category) {
+    if (previewAll) return true;
     return category.live === true && category.href;
   });
 
-  live.forEach(function (category, index) {
-    var link = document.createElement("a");
-    link.className = "planet";
-    link.href = category.href;
-    link.dataset.cat = category.id;
+  if (previewAll) {
+    var stage = document.querySelector(".stage");
+    if (stage) stage.classList.add("is-preview");
+    var note = document.getElementById("preview-note");
+    if (note) note.hidden = false;
+  }
 
-    if (/^https?:/i.test(category.href)) {
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
+  shown.forEach(function (category, index) {
+    var linked = category.live === true && category.href;
+    var planet = document.createElement(linked ? "a" : "div");
+    planet.className = "planet";
+    planet.dataset.cat = category.id;
+
+    if (linked) {
+      planet.href = category.href;
+      if (/^https?:/i.test(category.href)) {
+        planet.target = "_blank";
+        planet.rel = "noopener noreferrer";
+      }
     }
 
-    var count = live.length;
-    /* -40deg puts a single planet up and to the right, where the think pose looks. */
-    var angle = (-40 + (360 / count) * index) * Math.PI / 180;
-    var radius = 248;
-    link.style.setProperty("--tx", Math.cos(angle) * radius + "px");
-    link.style.setProperty("--ty", Math.sin(angle) * radius + "px");
-    link.style.setProperty("--i", String(index));
+    var count = shown.length;
+    /* One planet sits up-right, where the thinking photo looks.
+       A full set is spaced evenly around Steven. */
+    var start = count === 1 ? -40 : -90;
+    var angle = (start + (360 / count) * index) * Math.PI / 180;
+    var radius = count === 1 ? 248 : 252;
+    planet.style.setProperty("--tx", Math.cos(angle) * radius + "px");
+    planet.style.setProperty("--ty", Math.sin(angle) * radius + "px");
+    planet.style.setProperty("--i", String(index));
 
-    var orb = document.createElement("span");
-    orb.className = "orb";
-    orb.setAttribute("aria-hidden", "true");
-    orb.textContent = category.icon;
+    var art = document.createElement("span");
+    art.className = "planet-art";
+    art.setAttribute("aria-hidden", "true");
+    art.innerHTML = (window.PLANET_ART && PLANET_ART[category.id]) || "";
 
     var copy = document.createElement("span");
     copy.className = "planet-copy";
@@ -105,8 +120,8 @@ var POSE = {
     brand.textContent = category.brand;
 
     copy.append(name, brand);
-    link.append(orb, copy);
-    nav.appendChild(link);
+    planet.append(art, copy);
+    nav.appendChild(planet);
   });
 
   var root = document.documentElement;
