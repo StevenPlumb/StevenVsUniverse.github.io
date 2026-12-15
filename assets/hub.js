@@ -73,10 +73,15 @@ var POSE = {
   });
 
   if (previewAll) {
-    var stage = document.querySelector(".stage");
-    if (stage) stage.classList.add("is-preview");
     var note = document.getElementById("preview-note");
     if (note) note.hidden = false;
+  }
+
+  var arcRank = { travel: 0, family: 1, games: 2, music: 3, fitness: 4 };
+  if (shown.length > 1) {
+    shown.sort(function (a, b) {
+      return (arcRank[a.id] || 0) - (arcRank[b.id] || 0);
+    });
   }
 
   shown.forEach(function (category, index) {
@@ -91,17 +96,19 @@ var POSE = {
         planet.target = "_blank";
         planet.rel = "noopener noreferrer";
       }
+    } else {
+      planet.tabIndex = 0;
     }
 
     var count = shown.length;
-    /* One planet sits up-right, where the thinking photo looks.
-       A full set is spaced evenly around Steven. */
-    var start = count === 1 ? -40 : -90;
-    var angle = (start + (360 / count) * index) * Math.PI / 180;
-    var radius = count === 1 ? 248 : 252;
-    planet.style.setProperty("--tx", Math.cos(angle) * radius + "px");
-    planet.style.setProperty("--ty", Math.sin(angle) * radius + "px");
+    var mid = (count - 1) / 2;
+    var dist = Math.abs(index - mid);
+    var span = mid === 0 ? 1 : mid;
+    /* Center of the arc sits highest. Ends stay above the head, just lower. */
+    var lift = count === 1 ? 0 : -Math.round((1 - dist / span) * 34);
+    planet.style.setProperty("--lift", lift + "px");
     planet.style.setProperty("--i", String(index));
+    planet.dataset.side = index < mid - 0.01 ? "left" : index > mid + 0.01 ? "right" : "center";
 
     var art = document.createElement("span");
     art.className = "planet-art";
@@ -149,8 +156,8 @@ var POSE = {
     finishIntro();
   }
 
-  var stage = document.querySelector(".stage");
-  if (stage) stage.addEventListener("animationend", complete);
+  var scene = document.querySelector(".hero-scene");
+  if (scene) scene.addEventListener("animationend", complete);
   window.setTimeout(function () {
     if (!finished) complete();
   }, 3200);
@@ -163,9 +170,12 @@ var POSE = {
   }
 })();
 
-/* Head look: subtle tilt toward the pointer, and a pose swap.
-   Phones have no hover, so they slowly alternate idle and the
-   right-hand pose. Reduced motion keeps one still photo. */
+/* Head look.
+   Hover or keyboard focus on a planet looks toward that planet:
+   left uses the ooh photo, right mirrors it, center uses the laugh
+   photo (looking straight up). A small move toward the planet takes
+   about 250ms. With nothing hovered, the pointer still tilts the head.
+   Reduced motion only swaps the photo, with no tilt or move. */
 (function () {
   var tilt = document.getElementById("head-tilt");
   var portrait = document.getElementById("portrait");
@@ -176,6 +186,7 @@ var POSE = {
   var poses = portrait.querySelectorAll(".pose");
   var current = "ooh";
   var poseLocked = false;
+  var gazing = null;
 
   function setPose(name) {
     if (!name || name === current) return;
@@ -186,17 +197,84 @@ var POSE = {
     });
   }
 
+  function setMirror(on) {
+    portrait.classList.toggle("is-mirrored", !!on);
+  }
+
   poses.forEach(function (img) {
     img.decoding = "async";
   });
 
-  if (reduce) {
+  function lookAtPlanet(planet) {
+    if (!planet || poseLocked) return;
+    gazing = planet;
+    var side = planet.dataset.side || "center";
+    if (side === "right") {
+      setPose("ooh");
+      setMirror(true);
+    } else if (side === "left") {
+      setPose("ooh");
+      setMirror(false);
+    } else {
+      setPose("laugh");
+      setMirror(false);
+    }
+
+    if (reduce) return;
+
+    var planetBox = planet.getBoundingClientRect();
+    var headBox = portrait.getBoundingClientRect();
+    var dx = (planetBox.left + planetBox.width / 2) - (headBox.left + headBox.width / 2);
+    var rot = Math.max(-7, Math.min(7, dx / 90));
+    var tx = Math.max(-22, Math.min(22, dx / 28));
+    tilt.classList.add("is-gazing");
+    tilt.style.transform = "translate(" + tx.toFixed(1) + "px, -8px) rotate(" + rot.toFixed(2) + "deg)";
+  }
+
+  var targetX = 0;
+  var targetY = 0;
+  var currentX = 0;
+  var currentY = 0;
+
+  function clearGaze() {
+    if (poseLocked) return;
+    gazing = null;
+    setMirror(false);
+    tilt.classList.remove("is-gazing");
+    targetX = 0;
+    targetY = 0;
+    currentX = 0;
+    currentY = 0;
+    if (!reduce) tilt.style.transform = "";
     setPose(POSE.idle);
-    return;
   }
 
   var planets = document.getElementById("planets");
   if (planets) {
+    planets.addEventListener("pointerover", function (event) {
+      var planet = event.target.closest(".planet");
+      if (planet) lookAtPlanet(planet);
+    });
+    planets.addEventListener("pointerout", function (event) {
+      var planet = event.target.closest(".planet");
+      if (!planet) return;
+      var next = event.relatedTarget && event.relatedTarget.closest
+        ? event.relatedTarget.closest(".planet")
+        : null;
+      if (next) return;
+      clearGaze();
+    });
+    planets.addEventListener("focusin", function (event) {
+      var planet = event.target.closest(".planet");
+      if (planet) lookAtPlanet(planet);
+    });
+    planets.addEventListener("focusout", function (event) {
+      var next = event.relatedTarget && event.relatedTarget.closest
+        ? event.relatedTarget.closest(".planet")
+        : null;
+      if (next) return;
+      clearGaze();
+    });
     planets.addEventListener("click", function (event) {
       var link = event.target.closest("a.planet");
       if (!link) return;
@@ -204,6 +282,10 @@ var POSE = {
       if (event.button !== 0) return;
       event.preventDefault();
       poseLocked = true;
+      gazing = null;
+      setMirror(false);
+      tilt.classList.remove("is-gazing");
+      if (!reduce) tilt.style.transform = "translateY(-6px)";
       setPose(POSE.activate);
       window.setTimeout(function () {
         if (link.target === "_blank") {
@@ -211,63 +293,56 @@ var POSE = {
         } else {
           window.location.href = link.href;
         }
-      }, 520);
+      }, reduce ? 280 : 480);
     });
   }
 
-  if (!finePointer) {
-    var cycle = [POSE.idle, POSE.pointerRight];
-    var step = 0;
-    window.setInterval(function () {
-      if (poseLocked || document.hidden) return;
-      step = (step + 1) % cycle.length;
-      setPose(cycle[step]);
-    }, 4200);
+  if (reduce || !finePointer) {
+    if (!reduce && !finePointer) {
+      var cycle = [POSE.idle, POSE.pointerRight];
+      var step = 0;
+      window.setInterval(function () {
+        if (poseLocked || gazing || document.hidden) return;
+        step = (step + 1) % cycle.length;
+        setMirror(false);
+        setPose(cycle[step]);
+      }, 4200);
+    }
     return;
   }
 
-  var targetX = 0;
-  var targetY = 0;
-  var currentX = 0;
-  var currentY = 0;
   var maxTilt = 6;
 
-  function poseForPointer(event) {
-    if (event.target.closest && event.target.closest("a.planet")) {
-      return POSE.planetHover;
-    }
-    var rect = portrait.getBoundingClientRect();
-    var dx = event.clientX - (rect.left + rect.width / 2);
-    if (dx > 24) return POSE.pointerRight;
-    if (dx < -24) return POSE.pointerLeft;
-    return POSE.idle;
-  }
-
   window.addEventListener("pointermove", function (event) {
-    if (event.pointerType === "touch" || poseLocked) return;
+    if (event.pointerType === "touch" || poseLocked || gazing) return;
     var rect = portrait.getBoundingClientRect();
-    var nx = (event.clientX - (rect.left + rect.width / 2)) / (rect.width * 0.85);
-    var ny = (event.clientY - (rect.top + rect.height * 0.38)) / (rect.height * 0.85);
+    var nx = (event.clientX - (rect.left + rect.width / 2)) / (rect.width * 0.75);
+    var ny = (event.clientY - (rect.top + rect.height * 0.32)) / (rect.height * 0.75);
     nx = Math.max(-1, Math.min(1, nx));
     ny = Math.max(-1, Math.min(1, ny));
     targetY = nx * maxTilt;
-    targetX = -ny * maxTilt * 0.65;
-    setPose(poseForPointer(event));
+    targetX = -ny * maxTilt * 0.55;
+    setMirror(false);
+    if (nx > 0.12) setPose(POSE.pointerRight);
+    else setPose(POSE.pointerLeft);
   });
 
   window.addEventListener("pointerout", function (event) {
-    if (event.relatedTarget || poseLocked) return;
+    if (event.relatedTarget || poseLocked || gazing) return;
     targetX = 0;
     targetY = 0;
+    setMirror(false);
     setPose(POSE.idle);
   });
 
   function frame() {
-    currentX += (targetX - currentX) * 0.12;
-    currentY += (targetY - currentY) * 0.12;
-    if (Math.abs(currentX) < 0.02) currentX = 0;
-    if (Math.abs(currentY) < 0.02) currentY = 0;
-    tilt.style.transform = "rotateX(" + currentX.toFixed(2) + "deg) rotateY(" + currentY.toFixed(2) + "deg)";
+    if (!gazing && !poseLocked) {
+      currentX += (targetX - currentX) * 0.12;
+      currentY += (targetY - currentY) * 0.12;
+      if (Math.abs(currentX) < 0.02) currentX = 0;
+      if (Math.abs(currentY) < 0.02) currentY = 0;
+      tilt.style.transform = "rotateX(" + currentX.toFixed(2) + "deg) rotateY(" + currentY.toFixed(2) + "deg)";
+    }
     window.requestAnimationFrame(frame);
   }
 

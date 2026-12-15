@@ -67,41 +67,61 @@ body.hub-page *::after {
 
 .hub-copy h1 span { color: #f43f56; }
 
-.stage {
+.hero-scene {
   position: relative;
-  width: min(720px, 100%);
-  height: 640px;
-  margin: 8px auto 0;
+  height: calc(100dvh - 68px);
+  min-height: 620px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
-.orbit {
+.sky {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+  padding: 6px 8px 0;
+}
+
+#planets {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: flex-end;
+  width: min(1180px, 100%);
+  gap: 8px;
+}
+
+.horizon {
   position: absolute;
   left: 50%;
-  top: 58%;
-  width: 460px;
-  height: 460px;
-  transform: translate(-50%, -50%);
-  border: 1px dashed rgba(170, 198, 255, 0.35);
-  border-radius: 50%;
+  bottom: 0;
+  z-index: 1;
+  width: min(980px, 100%);
+  height: 46%;
+  transform: translateX(-50%);
   pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 78%, rgba(70, 130, 220, 0.42), transparent 58%),
+    radial-gradient(ellipse at 50% 100%, rgba(130, 36, 64, 0.32), transparent 62%);
 }
 
 .portrait {
   position: absolute;
   left: 50%;
-  top: 60%;
-  width: 280px;
-  aspect-ratio: 690 / 760;
-  transform: translate(-50%, -50%);
+  bottom: 0;
   z-index: 2;
-  perspective: 800px;
+  width: min(560px, 62vw);
+  transform: translate(-50%, 30%);
+  transform-origin: 50% 72%;
+  perspective: 900px;
 }
 
 .head-tilt {
-  position: absolute;
-  inset: 0;
-  transform-origin: 50% 38%;
-  filter: drop-shadow(0 18px 16px rgba(0, 0, 0, 0.5));
+  position: relative;
+  aspect-ratio: 690 / 760;
+  transform-origin: 50% 34%;
 }
 
 .pose {
@@ -118,19 +138,24 @@ body.hub-page *::after {
 .pose.is-on { opacity: 1; }
 
 .planet {
-  position: absolute;
-  left: 50%;
-  top: 58%;
-  width: 148px;
+  position: relative;
+  z-index: 3;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty)));
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 210px;
+  transform: translateY(var(--lift, 0px));
   text-align: center;
   text-decoration: none;
   color: #fff;
-  z-index: 3;
+}
+
+.planet:only-child {
+  flex: 0 0 220px;
+  max-width: 220px;
 }
 
 .orb {
@@ -164,8 +189,9 @@ body.hub-page *::after {
 }
 
 .planet-art {
-  width: 92px;
-  height: 92px;
+  width: min(184px, 100%);
+  aspect-ratio: 1;
+  height: auto;
   display: block;
   flex: 0 0 auto;
   filter: drop-shadow(0 0 8px rgba(110, 162, 255, 0.75)) drop-shadow(0 0 14px rgba(244, 63, 86, 0.28));
@@ -218,18 +244,12 @@ body.hub-page *::after {
   transform: scale(1.1);
 }
 
-.stage.is-preview {
-  width: min(880px, 100%);
-  height: 700px;
+.portrait.is-mirrored .pose[data-pose="ooh"] {
+  transform: scaleX(-1);
 }
 
-.stage.is-preview .portrait,
-.stage.is-preview .planet {
-  top: 50%;
-}
-
-.stage.is-preview .orbit {
-  display: none;
+.head-tilt.is-gazing {
+  transition: transform 250ms ease;
 }
 
 .preview-note {
@@ -267,8 +287,8 @@ body.hub-page *::after {
 
 .hub-lead {
   max-width: 560px;
-  margin: 0 auto 28px;
-  padding: 0 16px;
+  margin: 0 auto;
+  padding: 28px 16px 36px;
   text-align: center;
   color: #c5d4ee;
   line-height: 1.6;
@@ -278,11 +298,9 @@ body.hub-page *::after {
 
 .skip-intro {
   display: none;
-  position: fixed;
-  left: 50%;
-  bottom: 18px;
-  transform: translateX(-50%);
-  z-index: 40;
+  position: relative;
+  z-index: 6;
+  margin: 12px auto 0;
   border: 0;
   border-radius: 999px;
   background: #fff;
@@ -301,25 +319,19 @@ html.hub-intro .portrait {
 
 html.hub-intro .planet {
   opacity: 0;
-  animation: pop-in 0.6s cubic-bezier(.2, .85, .2, 1) both;
-  animation-delay: calc(1.35s + (var(--i) * 0.12s));
-}
-
-html.hub-intro .orbit {
-  opacity: 0;
-  animation: fade-in 0.6s ease both;
-  animation-delay: 1.2s;
+  animation: pop-in 0.55s cubic-bezier(.2, .85, .2, 1) both;
+  animation-delay: calc(1.15s + (var(--i) * 0.08s));
 }
 
 @keyframes zoom-in {
-  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.22); }
+  0% { opacity: 0; transform: translate(-50%, 40%) scale(0.42); }
   40% { opacity: 1; }
-  100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 1; transform: translate(-50%, 30%) scale(1); }
 }
 
 @keyframes pop-in {
-  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.35); }
-  100% { opacity: 1; transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1); }
+  0% { opacity: 0; transform: translateY(calc(var(--lift, 0px) + 18px)) scale(0.72); }
+  100% { opacity: 1; transform: translateY(var(--lift, 0px)) scale(1); }
 }
 
 @keyframes fade-in {
@@ -333,61 +345,59 @@ html.hub-intro .orbit {
 }
 
 @media (max-width: 760px) {
-  .stage {
-    height: auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 18px;
-    padding: 12px 16px 8px;
+  .hero-scene {
+    height: calc(100dvh - 168px);
+    min-height: 520px;
   }
 
-  .orbit { display: none; }
+  .hub-copy { padding-top: 12px; }
+  .hub-copy h1 { font-size: clamp(34px, 10vw, 48px); }
 
-  .portrait,
-  html.hub-intro .portrait,
-  html.hub-ready .portrait {
-    position: relative;
-    left: auto;
-    top: auto;
-    width: min(230px, 68vw);
-    height: auto;
-    transform: none;
-  }
-
-  .stage.is-preview {
-    height: auto;
-    width: 100%;
+  #planets {
+    flex-wrap: nowrap;
+    align-items: flex-end;
+    gap: 4px;
   }
 
   .planet,
   html.hub-intro .planet,
   html.hub-ready .planet {
-    position: relative;
-    left: auto;
-    top: auto;
-    width: min(320px, 100%);
-    flex-direction: row;
-    justify-content: flex-start;
-    gap: 14px;
-    padding: 12px 14px;
-    text-align: left;
+    flex: 1 1 0;
+    width: auto;
+    max-width: none;
     transform: none;
-    background: linear-gradient(145deg, #182d4c, #10192d);
-    border: 1px solid #35527b;
-    border-radius: 16px;
   }
 
-  .planet-art { width: 72px; height: 72px; }
+  .planet:only-child {
+    flex: 0 0 168px;
+    max-width: 180px;
+  }
+
+  .planet-art { max-width: 68px; }
+  .planet:only-child .planet-art { max-width: 156px; }
+  .planet-name { font-size: 12px; }
+  .planet-brand { font-size: 9px; line-height: 1.2; }
+
+  .portrait,
+  html.hub-intro .portrait,
+  html.hub-ready .portrait {
+    width: min(430px, 118vw);
+    transform: translate(-50%, 34%);
+  }
 
   html.hub-intro .portrait {
-    animation: rise-in 0.55s ease both;
+    animation: zoom-in-phone 0.7s ease both;
   }
 
   html.hub-intro .planet {
-    animation: rise-in 0.5s ease both;
-    animation-delay: 0.35s;
+    animation: rise-in 0.45s ease both;
+    animation-delay: 0.25s;
   }
+}
+
+@keyframes zoom-in-phone {
+  0% { opacity: 0; transform: translate(-50%, 42%) scale(0.5); }
+  100% { opacity: 1; transform: translate(-50%, 34%) scale(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -462,17 +472,20 @@ html.hub-intro .orbit {
 </header>
 
 <main id="content">
-  <div class="hub-copy">
-    <p class="eyebrow">STEVENVSUNIVERSE</p>
-    <h1>Chase The <span>Challenge</span></h1>
-  </div>
+  <section class="hero-scene">
+    <div class="hub-copy">
+      <p class="eyebrow">STEVENVSUNIVERSE</p>
+      <h1>Chase The <span>Challenge</span></h1>
+      <button class="skip-intro" id="skip-intro" type="button">Skip intro</button>
+    </div>
 
-  <p class="preview-note" id="preview-note" hidden>Preview of every branch. Only Games is on the public homepage.</p>
-  <!-- Planets come from CATEGORIES in assets/hub.js. Set live: true and a real href to show a branch.
-       index.html?preview=all shows Music, Fitness, Family, and Travel too.
-       Drawings are in assets/planet-art.js. Poses are the POSE map in assets/hub.js. -->
-  <div class="stage">
-    <div class="orbit" aria-hidden="true"></div>
+    <p class="preview-note" id="preview-note" hidden>Preview of every branch. Only Games is on the public homepage.</p>
+    <!-- Planets come from CATEGORIES in assets/hub.js. Set live: true and a real href to show a branch.
+         index.html?preview=all shows every planet in an arc. Drawings: assets/planet-art.js. -->
+    <div class="sky">
+      <nav id="planets" aria-label="StevenVsUniverse categories"></nav>
+    </div>
+    <div class="horizon" aria-hidden="true"></div>
     <div class="portrait" id="portrait">
       <div class="head-tilt" id="head-tilt">
         <img class="pose is-on" data-pose="ooh" src="assets/steven-ooh.webp" alt="Steven, host of StevenVsUniverse" width="690" height="760">
@@ -480,16 +493,13 @@ html.hub-intro .orbit {
         <img class="pose" data-pose="laugh" src="assets/steven-laugh.webp" alt="" width="679" height="760" aria-hidden="true">
       </div>
     </div>
-    <nav id="planets" aria-label="StevenVsUniverse categories"></nav>
-  </div>
+  </section>
 
   <p class="hub-lead">StevenVsUniverse is the umbrella. Venture Squad is the community. Games is the branch that's open.</p>
   <noscript>
     <p class="hub-lead"><a href="games.html">Games — StevenVsGames</a></p>
   </noscript>
 </main>
-
-<button class="skip-intro" id="skip-intro" type="button">Skip intro</button>
 
 <footer class="site-footer">
   <strong>STEVENVSUNIVERSE</strong>
