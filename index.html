@@ -111,19 +111,19 @@ body.hub-page *::after {
 .figure {
   position: relative;
   flex: 1 1 auto;
-  min-height: 220px;
-  overflow: hidden;
+  min-height: 180px;
+  overflow: visible;
 }
 
 .portrait {
   position: absolute;
   left: 50%;
-  bottom: -12%;
+  top: 0;
   z-index: 2;
-  width: min(720px, 86vw);
-  height: 118%;
+  width: min(640px, 70vw);
+  aspect-ratio: 690 / 760;
   transform: translateX(-50%);
-  transform-origin: 50% 78%;
+  transform-origin: 50% 0;
   perspective: 900px;
 }
 
@@ -138,8 +138,8 @@ body.hub-page *::after {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 22%;
+  object-fit: contain;
+  object-position: center top;
   opacity: 0;
   transition: opacity 0.22s ease;
   pointer-events: none;
@@ -265,8 +265,9 @@ body.hub-page *::after {
 .preview-note {
   position: relative;
   z-index: 5;
-  margin: 10px 16px 0;
-  max-width: 720px;
+  align-self: center;
+  width: min(720px, calc(100% - 32px));
+  margin: 12px auto 0;
   text-align: center;
   color: #d5e4ff;
   font-size: 14px;
@@ -406,9 +407,10 @@ html.hub-intro .planet {
   .portrait,
   html.hub-intro .portrait,
   html.hub-ready .portrait {
-    width: min(520px, 140vw);
-    height: 112%;
-    bottom: -8%;
+    width: min(460px, 118vw);
+    top: 0;
+    bottom: auto;
+    height: auto;
     transform: translateX(-50%);
   }
 
