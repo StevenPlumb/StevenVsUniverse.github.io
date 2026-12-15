@@ -67,17 +67,7 @@ var POSE = {
     previewAll = false;
   }
 
-  var shown = CATEGORIES.filter(function (category) {
-    if (previewAll) return true;
-    return category.live === true && category.href;
-  });
-
-  if (previewAll) {
-    var note = document.getElementById("preview-note");
-    if (note) note.hidden = false;
-    var scene = document.querySelector(".hero-scene");
-    if (scene) scene.classList.add("is-preview");
-  }
+  var shown = CATEGORIES.slice();
 
   var arcRank = { travel: 0, family: 1, games: 2, music: 3, fitness: 4 };
   if (shown.length > 1) {
@@ -100,6 +90,8 @@ var POSE = {
       }
     } else {
       planet.tabIndex = 0;
+      planet.setAttribute("role", "button");
+      planet.setAttribute("aria-disabled", "true");
     }
 
     var count = shown.length;
@@ -129,6 +121,16 @@ var POSE = {
     brand.textContent = category.brand;
 
     copy.append(name, brand);
+    if (!linked) {
+      var soonHidden = document.createElement("span");
+      soonHidden.className = "visually-hidden";
+      soonHidden.textContent = "Coming soon";
+      var soonTag = document.createElement("span");
+      soonTag.className = "soon-tag";
+      soonTag.hidden = true;
+      soonTag.textContent = "Coming soon";
+      copy.append(soonHidden, soonTag);
+    }
     planet.append(art, copy);
     nav.appendChild(planet);
   });
@@ -298,14 +300,20 @@ var POSE = {
       }
     });
 
-    window.setTimeout(lookStraightUp, 520);
+    window.setTimeout(function () {
+      lookStraightUp();
+      var soonTag = planet.querySelector(".soon-tag");
+      if (soonTag) soonTag.hidden = false;
+    }, 520);
     window.setTimeout(function () {
       if (liveLink) {
         window.location.href = planet.href;
         return;
       }
+      var soonTag = planet.querySelector(".soon-tag");
+      if (soonTag) soonTag.hidden = true;
       restorePlanets();
-    }, 1280);
+    }, 1500);
   }
 
   var targetX = 0;

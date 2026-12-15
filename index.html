@@ -81,7 +81,7 @@ body.hub-page *::after {
   z-index: 4;
   display: flex;
   justify-content: center;
-  padding: 6px 8px 0;
+  padding: 28px 8px 0;
 }
 
 #planets {
@@ -111,8 +111,21 @@ body.hub-page *::after {
 .figure {
   position: relative;
   flex: 1 1 auto;
-  min-height: 180px;
-  overflow: visible;
+  min-height: 160px;
+  overflow: hidden;
+  container-type: size;
+}
+
+.figure::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  height: 10%;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(7, 11, 22, 0), #070b16 88%);
 }
 
 .portrait {
@@ -120,7 +133,9 @@ body.hub-page *::after {
   left: 50%;
   top: 0;
   z-index: 2;
-  width: min(640px, 70vw);
+  height: 150%;
+  width: auto;
+  max-width: none;
   aspect-ratio: 690 / 760;
   transform: translateX(-50%);
   transform-origin: 50% 0;
@@ -261,6 +276,31 @@ body.hub-page *::after {
 .head-tilt.is-gazing {
   transition: transform 250ms ease;
 }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.soon-tag {
+  margin-top: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #f5f7ff;
+  color: #141a2b;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.soon-tag[hidden] { display: none !important; }
 
 .preview-note {
   position: relative;
@@ -407,11 +447,12 @@ html.hub-intro .planet {
   .portrait,
   html.hub-intro .portrait,
   html.hub-ready .portrait {
-    width: min(460px, 118vw);
-    top: 0;
-    bottom: auto;
+    top: auto;
+    bottom: 0;
+    width: 100vw;
     height: auto;
-    transform: translateX(-50%);
+    max-width: 100vw;
+    transform: translate(-50%, 34%);
   }
 
   html.hub-intro .portrait {
@@ -425,8 +466,8 @@ html.hub-intro .planet {
 }
 
 @keyframes zoom-in-phone {
-  0% { opacity: 0; transform: translateX(-50%) scale(0.55); }
-  100% { opacity: 1; transform: translateX(-50%) scale(1); }
+  0% { opacity: 0; transform: translate(-50%, 52%) scale(0.55); }
+  100% { opacity: 1; transform: translate(-50%, 34%) scale(1); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -512,7 +553,7 @@ html.hub-intro .planet {
       <button class="skip-intro" id="skip-intro" type="button">Skip intro</button>
     </div>
 
-    <p class="preview-note" id="preview-note" hidden>Preview of every branch. Only Games is on the public homepage.</p>
+    <p class="preview-note" id="preview-note">Pick a world.</p>
     <!-- Planets come from CATEGORIES in assets/hub.js. Set live: true and a real href to show a branch.
          index.html?preview=all shows every planet in an arc. Drawings: assets/planet-art.js. -->
     <div class="sky">
@@ -530,7 +571,7 @@ html.hub-intro .planet {
     </div>
   </section>
 
-  <p class="hub-lead">StevenVsUniverse is the umbrella. Venture Squad is the community. Games is the branch that's open.</p>
+  <p class="hub-lead">StevenVsUniverse is the umbrella. Venture Squad is the community. Games is live now. More worlds are on the way.</p>
   <noscript>
     <p class="hub-lead"><a href="games.html">Games — StevenVsGames</a></p>
   </noscript>
