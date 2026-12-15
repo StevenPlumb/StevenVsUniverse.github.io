@@ -6,6 +6,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080e1e">
 <title>Venture Squad HQ | StevenVsUniverse</title>
+<meta name="description" content="Venture Squad headquarters for StevenVsUniverse. Discord community, a live Achievement Vault with Silver and Gold coins, and the Zelda milestone board.">
+<link rel="canonical" href="https://stevenplumb.github.io/StevenVsUniverse.github.io/venture-squad.html">
+<meta property="og:title" content="Venture Squad HQ | StevenVsUniverse">
+<meta property="og:description" content="Venture Squad headquarters. The Achievement Vault is live with Silver and Gold coins.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://stevenplumb.github.io/StevenVsUniverse.github.io/venture-squad.html">
+<meta property="og:image" content="https://stevenplumb.github.io/StevenVsUniverse.github.io/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Venture Squad HQ | StevenVsUniverse">
+<meta name="twitter:description" content="Venture Squad headquarters. The Achievement Vault is live with Silver and Gold coins.">
+<meta name="twitter:image" content="https://stevenplumb.github.io/StevenVsUniverse.github.io/assets/og-image.jpg">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 
 <style>
 :root {
@@ -106,19 +119,17 @@ p {
 
 .btn {
   display: inline-block;
-  background: var(--red);
-  color: white;
+  background: var(--btn-red);
+  color: #fff;
   padding: 14px 22px;
   margin: 5px;
   border-radius: 10px;
   font-weight: bold;
   text-decoration: none;
-  transition: transform .2s, background .2s;
 }
 
 .btn:hover {
-  transform: translateY(-3px);
-  background: #ff5368;
+  background: var(--btn-red-hover);
 }
 
 .btn.secondary {
@@ -322,27 +333,34 @@ footer {
   .quest { gap: 12px; }
 }
 </style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 
 <body>
+<a class="skip-link" href="#content">Skip to content</a>
 
-<!-- HEADER -->
-<header>
-  <a class="brand" href="index.html">
-    STEVEN<span>VS</span>UNIVERSE
-  </a>
-
-  <nav>
+<header class="site-header">
+  <a class="site-brand" href="index.html">STEVEN<span>VS</span>UNIVERSE</a>
+  <nav class="site-nav" aria-label="Primary">
     <a href="index.html">Home</a>
-    <a href="#headquarters">Headquarters</a>
-    <a href="#vault">Achievements</a>
-    <a href="#challenges">Challenges</a>
+    <a href="games.html">Games</a>
+    <a href="bounty-board.html">Bounty Board</a>
+    <a href="venture-squad.html" aria-current="page">Venture Squad</a>
+    <a href="achievements.html">Vault</a>
     <a href="giveaways.html">Giveaways</a>
+    <a href="login.html">Sign in</a>
+  </nav>
+  <nav class="site-socials" aria-label="Social">
+    <a class="social" href="https://www.youtube.com/@StevenVsGames" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#youtube"></use></svg><span>YouTube</span></a>
+    <a class="social" href="https://www.tiktok.com/@stevenvsgames" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#tiktok"></use></svg><span>TikTok</span></a>
+    <a class="social" href="https://www.instagram.com/stevenvsgames/" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#instagram"></use></svg><span>Instagram</span></a>
+    <a class="social" href="https://x.com/StevenVsTweets" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#x"></use></svg><span>X</span></a>
+    <a class="social" href="https://discord.gg/Z2s77Np" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#discord"></use></svg><span>Discord</span></a>
   </nav>
 </header>
 
 <!-- HERO -->
-<section class="hero">
+<section class="hero" id="content">
   <div class="eyebrow">
     STEVENVSUNIVERSE • COMMUNITY HQ
   </div>
@@ -396,11 +414,11 @@ footer {
       <div class="symbol">🏆</div>
       <h3>Achievement Vault</h3>
       <p>
-        Discover collectible Gold and Platinum
-        tokens inspired by our gaming videos,
-        secret quests, and seasonal challenges.
+        Season 01 coins are Silver, plus a
+        limited-time Gold tier. Sign in with
+        Discord and your coins stay on your account.
       </p>
-      <a href="#vault">Explore the Vault →</a>
+      <a href="achievements.html">Open the Vault →</a>
     </div>
 
     <div class="card">
@@ -469,64 +487,62 @@ footer {
   <h2>Achievement Vault</h2>
 
   <p>
-    Every season will bring new challenges,
-    hidden quests, and collectible achievements.
-    Complete a quest during its active season
-    to pursue the limited Platinum version,
-    or work toward the Gold version later.
+    Season 01 is live. Coins come in Silver,
+    and in limited-time Gold. Sign in with Discord
+    to see your coins and any open challenges.
   </p>
 
-  
-<a href="achievements.html" class="btn">
-  🏆 VIEW ACHIEVEMENT VAULT
-</a>
+  <a href="achievements.html" class="btn">
+    OPEN THE ACHIEVEMENT VAULT
+  </a>
 
+  <a href="login.html" class="btn secondary">
+    SIGN IN WITH DISCORD
+  </a>
 
   <div class="grid">
 
     <div class="token">
-      <div class="coin platinum">VS</div>
-      <span class="tag">LIMITED-TIME CONCEPT</span>
-      <h3>Platinum Token</h3>
+      <div class="coin">AG</div>
+      <span class="tag">STANDARD TIER</span>
+      <h3>Silver</h3>
       <p>
-        Planned as a special achievement for
-        completing a seasonal challenge before
-        its announced deadline.
+        The standard coin. Silver can be earned
+        from an active challenge, and it stays
+        the standard reward after the Gold window.
       </p>
     </div>
 
     <div class="token">
-      <div class="coin">VS</div>
-      <span class="tag">STANDARD CONCEPT</span>
-      <h3>Gold Token</h3>
+      <div class="coin">AU</div>
+      <span class="tag">LIMITED-TIME</span>
+      <h3>Gold</h3>
       <p>
-        Planned as an ongoing achievement
-        that remains obtainable even after
-        a season's Platinum deadline.
+        Gold is only awarded while the Season 01
+        Gold window is open. Coins you earn stay
+        in your collection.
       </p>
     </div>
 
     <div class="token">
-      <div class="coin locked">?</div>
-      <span class="tag">LOCKED</span>
-      <h3>Mystery Achievement</h3>
+      <div class="coin">ID</div>
+      <span class="tag">LIVE</span>
+      <h3>Your account</h3>
       <p>
-        New collectible achievements
-        will be revealed with future
-        StevenVsUniverse adventures.
+        Discord sign-in, earned coins, and saved
+        progress are live. The Vault is where you
+        open a challenge and keep what you earn.
       </p>
     </div>
 
   </div>
 
   <div class="note">
-    <strong>Achievement system in development</strong>
+    <strong>The Vault is live</strong>
     <p>
-      These tokens are previews of the future
-      Venture Squad achievement system.
-      Member accounts, token claiming,
-      and saved achievement progress
-      are not active yet.
+      Member accounts, coin claiming, and saved
+      achievement progress work when you sign in
+      with Discord.
     </p>
   </div>
 
@@ -552,11 +568,12 @@ footer {
     <div>
       <h3>Video Secret Quests</h3>
       <p>
-        Look for hidden phrases in future
-        StevenVsGames episodes. These will
-        become clues for seasonal achievements.
+        Hidden clues in StevenVsGames episodes
+        are how Vault challenges work. Open
+        challenges and your coins are in the
+        Achievement Vault.
       </p>
-      <span class="quest-status">COMING SOON</span>
+      <a href="achievements.html">Open the Vault →</a>
     </div>
   </div>
 
@@ -621,9 +638,12 @@ footer {
   <div class="giveaway-feature">
 
     <img
-      src="./deku-shield.PNG"
+      src="./deku-shield.webp"
       alt="Steven's 3D-printed Deku Shield"
+      width="600"
+      height="800"
       loading="lazy"
+      decoding="async"
     >
 
     <div class="giveaway-content">
@@ -702,18 +722,23 @@ footer {
 
 </main>
 
-<!-- FOOTER -->
-<footer>
+<footer class="site-footer">
   <strong>STEVENVSUNIVERSE</strong>
-
-  <p>
-    Chase the Challenge.
-    Change the World.
-  </p>
-
-  <a href="index.html">
-    Return to Homepage
-  </a>
+  <p>Chase the Challenge.</p>
+  <nav class="site-socials" aria-label="Social">
+    <a class="social" href="https://www.youtube.com/@StevenVsGames" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#youtube"></use></svg><span>YouTube</span></a>
+    <a class="social" href="https://www.tiktok.com/@stevenvsgames" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#tiktok"></use></svg><span>TikTok</span></a>
+    <a class="social" href="https://www.instagram.com/stevenvsgames/" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#instagram"></use></svg><span>Instagram</span></a>
+    <a class="social" href="https://x.com/StevenVsTweets" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#x"></use></svg><span>X</span></a>
+    <a class="social" href="https://discord.gg/Z2s77Np" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#discord"></use></svg><span>Discord</span></a>
+  </nav>
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="index.html">Home</a>
+    <a href="games.html">Games</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="mailto:stevenvsbusiness@gmail.com">stevenvsbusiness@gmail.com</a>
+  </nav>
+  <p>© 2026 StevenVsUniverse</p>
 </footer>
 
 </body>

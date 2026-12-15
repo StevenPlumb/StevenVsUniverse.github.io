@@ -1,655 +1,165 @@
-
-
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
 <meta name="theme-color" content="#080e1e">
-
 <title>Bounty Board | StevenVsUniverse</title>
-
+<meta name="description" content="The StevenVsGames Bounty Board. The current build is a 900-hour life-size Dark Link. The Hylian Shield is the finished first trophy.">
+<link rel="canonical" href="https://stevenplumb.github.io/StevenVsUniverse.github.io/bounty-board.html">
+<meta property="og:title" content="Bounty Board | StevenVsUniverse">
+<meta property="og:description" content="The current StevenVsGames build is a life-size Dark Link. The Hylian Shield is the finished first trophy.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://stevenplumb.github.io/StevenVsUniverse.github.io/bounty-board.html">
+<meta property="og:image" content="https://stevenplumb.github.io/StevenVsUniverse.github.io/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bounty Board | StevenVsUniverse">
+<meta name="twitter:description" content="The current StevenVsGames build is a life-size Dark Link. The Hylian Shield is the finished first trophy.">
+<meta name="twitter:image" content="https://stevenplumb.github.io/StevenVsUniverse.github.io/assets/og-image.jpg">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
 <style>
-
-:root {
-
-  --red: #f43f56;
-
-  --blue: #3b82f6;
-
-  --bg: #080e1e;
-
-  --panel: #14233e;
-
-  --muted: #b5c3da;
-
-}
-
+:root { --red:#f43f56; --blue:#3b82f6; --bg:#080e1e; --muted:#b5c3da; }
 * { box-sizing: border-box; }
-
 html { scroll-behavior: smooth; }
-
-body {
-
-  margin: 0;
-
-  background: var(--bg);
-
-  color: white;
-
-  font-family: Arial, Helvetica, sans-serif;
-
-}
-
+body { margin: 0; background: var(--bg); color: white; font-family: Arial, Helvetica, sans-serif; }
 a { color: #9ac4ff; }
-
-header {
-
-  padding: 20px 5%;
-
-  display: flex;
-
-  justify-content: space-between;
-
-  align-items: center;
-
-  gap: 16px;
-
-  flex-wrap: wrap;
-
-  border-bottom: 1px solid #324567;
-
-}
-
-.brand {
-
-  font-size: 22px;
-
-  font-weight: 900;
-
-  color: white;
-
-  text-decoration: none;
-
-}
-
-.brand span { color: var(--red); }
-
-nav {
-
-  display: flex;
-
-  gap: 16px;
-
-  flex-wrap: wrap;
-
-}
-
-nav a {
-
-  text-decoration: none;
-
-  color: #cad7eb;
-
-  font-size: 14px;
-
-}
-
-.hero {
-
-  text-align: center;
-
-  padding: 85px 5% 65px;
-
-  background: radial-gradient(
-
-    ellipse at top,
-
-    #204a86 0%,
-
-    #080e1e 72%
-
-  );
-
-}
-
-.eyebrow {
-
-  color: #9ec4ff;
-
-  letter-spacing: 3px;
-
-  font-size: 12px;
-
-  font-weight: bold;
-
-}
-
-h1 {
-
-  font-size: clamp(44px, 9vw, 86px);
-
-  margin: 18px 0;
-
-}
-
-h2 {
-
-  font-size: clamp(28px, 5vw, 42px);
-
-  margin: 12px 0;
-
-}
-
-p {
-
-  line-height: 1.65;
-
-  color: var(--muted);
-
-}
-
-.hero p {
-
-  max-width: 650px;
-
-  margin: 0 auto 24px;
-
-}
-
-.btn {
-
-  display: inline-block;
-
-  border-radius: 10px;
-
-  padding: 14px 20px;
-
-  background: var(--red);
-
-  color: white;
-
-  text-decoration: none;
-
-  font-weight: bold;
-
-  margin: 5px;
-
-}
-
-.btn.secondary {
-
-  background: #203c66;
-
-  border: 1px solid #4973ae;
-
-}
-
-.wrap {
-
-  max-width: 1150px;
-
-  margin: auto;
-
-  padding: 55px 5%;
-
-}
-
-.grid {
-
-  display: grid;
-
-  grid-template-columns: repeat(
-
-    auto-fit,
-
-    minmax(260px, 1fr)
-
-  );
-
-  gap: 22px;
-
-  margin-top: 25px;
-
-}
-
-.card {
-
-  background: linear-gradient(
-
-    145deg,
-
-    #182d4c,
-
-    #10192d
-
-  );
-
-  border: 1px solid #35527b;
-
-  border-radius: 18px;
-
-  overflow: hidden;
-
-  transition: transform 0.2s ease;
-
-}
-
-.card:hover {
-
-  transform: translateY(-5px);
-
-}
-
-.card img {
-
-  display: block;
-
-  width: 100%;
-
-  height: 360px;
-
-  object-fit: contain;
-
-  background: #12213a;
-
-}
-
+.hero { text-align: center; padding: 72px 5% 56px; background: radial-gradient(ellipse at top, #204a86 0%, #080e1e 72%); }
+.eyebrow { color: #9ec4ff; letter-spacing: 3px; font-size: 12px; font-weight: bold; }
+h1 { font-size: clamp(44px, 9vw, 80px); margin: 14px 0; }
+h2 { font-size: clamp(28px, 5vw, 42px); margin: 12px 0; }
+p { line-height: 1.65; color: var(--muted); }
+.hero p { max-width: 680px; margin: 0 auto 22px; }
+.btn { display: inline-block; border-radius: 10px; padding: 14px 20px; background: var(--btn-red); color: #fff; text-decoration: none; font-weight: bold; margin: 5px; }
+.btn:hover { background: var(--btn-red-hover); }
+.btn.secondary { background: #203c66; border: 1px solid #4973ae; }
+.btn.secondary:hover { background: #2a4e80; }
+.wrap { max-width: 1100px; margin: auto; padding: 48px 5%; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; margin-top: 22px; }
+.card { background: linear-gradient(145deg, #182d4c, #10192d); border: 1px solid #35527b; border-radius: 18px; overflow: hidden; }
+.card img { display: block; width: 100%; height: 360px; object-fit: contain; background: #12213a; }
 .content { padding: 23px; }
-
-.tag {
-
-  display: inline-block;
-
-  background: #243e69;
-
-  color: #c5ddff;
-
-  padding: 7px 11px;
-
-  border-radius: 30px;
-
-  font-size: 12px;
-
-  font-weight: bold;
-
-}
-
-.card h3 {
-
-  font-size: 25px;
-
-  margin: 14px 0 8px;
-
-}
-
-.slot {
-
-  border: 2px dashed #385077;
-
-  border-radius: 16px;
-
-  padding: 50px 20px;
-
-  text-align: center;
-
-  color: #9bb1d0;
-
-  background: #111c31;
-
-}
-
-.slot strong {
-
-  display: block;
-
-  font-size: 36px;
-
-  margin-bottom: 10px;
-
-}
-
-.note {
-
-  background: #132541;
-
-  border-left: 4px solid var(--blue);
-
-  border-radius: 8px;
-
-  padding: 20px;
-
-  margin-top: 25px;
-
-}
-
-footer {
-
-  text-align: center;
-
-  padding: 35px 20px;
-
-  border-top: 1px solid #2c4264;
-
-  color: #9fb0cb;
-
-}
-
+.tag { display: inline-block; background: #243e69; color: #c5ddff; padding: 7px 11px; border-radius: 30px; font-size: 12px; font-weight: bold; }
+.card h3 { font-size: 25px; margin: 14px 0 8px; }
+.banner { background: linear-gradient(110deg, #29152d, #102d60); border: 1px solid #43517a; border-radius: 20px; padding: 28px; }
+.slot { border: 2px dashed #385077; border-radius: 16px; padding: 50px 20px; text-align: center; color: #9bb1d0; background: #111c31; }
+.slot strong { display: block; font-size: 36px; margin-bottom: 10px; }
+.note { background: #132541; border-left: 4px solid var(--blue); border-radius: 8px; padding: 20px; margin-top: 25px; }
 @media (max-width: 600px) {
-
-  header {
-
-    justify-content: center;
-
-    text-align: center;
-
-  }
-
-  .card img { height: 300px; }
-
-  .hero { padding-top: 65px; }
-
+  .card img { height: 280px; }
+  .hero { padding-top: 48px; }
 }
-
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
 </style>
-
 </head>
-
 <body>
+<a class="skip-link" href="#content">Skip to content</a>
 
-<!-- NAVIGATION -->
-
-<header>
-
-  <a class="brand" href="index.html">
-
-    STEVEN<span>VS</span>UNIVERSE
-
-  </a>
-
-  <nav>
-
+<header class="site-header">
+  <a class="site-brand" href="index.html">STEVEN<span>VS</span>UNIVERSE</a>
+  <nav class="site-nav" aria-label="Primary">
     <a href="index.html">Home</a>
-
-    <a href="#trophies">Trophies</a>
-
-    <a href="#giveaway">Giveaway</a>
-
-    <a href="https://www.youtube.com/@StevenVsGames"
-
-       target="_blank" rel="noopener noreferrer">
-
-      YouTube
-
-    </a>
-
+    <a href="games.html">Games</a>
+    <a href="bounty-board.html" aria-current="page">Bounty Board</a>
+    <a href="venture-squad.html">Venture Squad</a>
+    <a href="achievements.html">Vault</a>
+    <a href="giveaways.html">Giveaways</a>
+    <a href="login.html">Sign in</a>
   </nav>
-
+  <nav class="site-socials" aria-label="Social">
+    <a class="social" href="https://www.youtube.com/@StevenVsGames" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#youtube"></use></svg><span>YouTube</span></a>
+    <a class="social" href="https://www.tiktok.com/@stevenvsgames" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#tiktok"></use></svg><span>TikTok</span></a>
+    <a class="social" href="https://www.instagram.com/stevenvsgames/" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#instagram"></use></svg><span>Instagram</span></a>
+    <a class="social" href="https://x.com/StevenVsTweets" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#x"></use></svg><span>X</span></a>
+    <a class="social" href="https://discord.gg/Z2s77Np" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#discord"></use></svg><span>Discord</span></a>
+  </nav>
 </header>
 
-<!-- HERO -->
-
 <div class="hero">
-
-  <div class="eyebrow">
-
-    STEVENVSGAMES • CHALLENGE SERIES
-
-  </div>
-
-  <h1>
-
-    BOUNTY
-
-    <span style="color:var(--red)">BOARD</span>
-
-  </h1>
-
-  <p>
-
-    Defeat legendary bosses. Build iconic gaming
-
-    collectibles. Earn a trophy for the wall.
-
-    Every adventure comes with a new challenge.
-
-  </p>
-
-  <a class="btn" href="#trophies">
-
-    EXPLORE THE TROPHIES
-
-  </a>
-
-  <a class="btn secondary"
-
-     href="https://www.youtube.com/@StevenVsGames"
-
-     target="_blank" rel="noopener noreferrer">
-
-    WATCH ON YOUTUBE
-
-  </a>
-
+  <div class="eyebrow">STEVENVSGAMES · CHALLENGE SERIES</div>
+  <h1>BOUNTY <span style="color:var(--red)">BOARD</span></h1>
+  <p>Defeat legendary bosses. Build the collectible. The current build is a life-size Dark Link, and the episodes are on YouTube.</p>
+  <a class="btn" href="#current">SEE THE CURRENT BUILD</a>
+  <a class="btn secondary" href="https://www.youtube.com/@StevenVsGames" target="_blank" rel="noopener noreferrer">WATCH ON YOUTUBE</a>
 </div>
 
-<main>
-
-<!-- ZELDA BOUNTY -->
+<main id="content">
+<section class="wrap" id="current">
+  <div class="eyebrow">NOW PRINTING</div>
+  <h2>Dark Link</h2>
+  <div class="banner">
+    <span class="tag">CURRENT BUILD · 900 HOURS</span>
+    <h3>Life-size Dark Link</h3>
+    <p>Steven is printing a life-size Dark Link on a Bambu Lab P1S and a Snapmaker U1. This is the current StevenVsGames build. Follow it on the channel.</p>
+    <a class="btn" href="https://www.youtube.com/@StevenVsGames" target="_blank" rel="noopener noreferrer">WATCH THE BUILD</a>
+  </div>
+</section>
 
 <section class="wrap" id="trophies">
-
-  <div class="eyebrow">
-
-    QUEST 001 • THE LEGEND OF ZELDA
-
-  </div>
-
+  <div class="eyebrow">QUEST 001 · THE LEGEND OF ZELDA</div>
   <h2>Ocarina of Time — N64</h2>
-
-  <p>
-
-    Steven takes on Hyrule's bosses while building
-
-    a full-size Hylian Shield. The shield is the
-
-    legendary prize for the Bounty Board trophy wall.
-
-  </p>
+  <p>The first bounty was a full-size Hylian Shield. That trophy is finished. The Deku Shield is a later subscriber milestone, and entries are not open.</p>
 
   <div class="grid">
-
-    <!-- HYLIAN SHIELD -->
-
     <article class="card">
-
-      <img
-
-        src="./hylian-shield.PNG"
-
-        alt="Full-size 3D-printed Hylian Shield"
-
-        loading="lazy"
-
-      >
-
+      <img src="./hylian-shield.webp" alt="Full-size 3D-printed Hylian Shield" width="600" height="800" loading="lazy" decoding="async">
       <div class="content">
-
-        <span class="tag">
-
-          BOUNTY #001 • TROPHY
-
-        </span>
-
+        <span class="tag">BOUNTY #001 · FINISHED</span>
         <h3>Hylian Shield</h3>
-
-        <p>
-
-          Built, finished, and earned for the wall.
-
-          The centerpiece of our first Bounty Board
-
-          adventure.
-
-        </p>
-
+        <p>Built, finished, and earned for the wall. The first Bounty Board trophy.</p>
       </div>
-
     </article>
-
-    <!-- DEKU SHIELD -->
 
     <article class="card" id="giveaway">
-
-      <img
-
-        src="./deku-shield.PNG"
-
-        alt="3D-printed Deku Shield giveaway"
-
-        loading="lazy"
-
-      >
-
+      <img src="./deku-shield.webp" alt="3D-printed Deku Shield" width="600" height="800" loading="lazy" decoding="async">
       <div class="content">
-
-        <span class="tag">
-
-          COMMUNITY GIVEAWAY • COMING SOON
-
-        </span>
-
+        <span class="tag">2,500 SUBSCRIBER MILESTONE</span>
         <h3>Deku Shield</h3>
-
-        <p>
-
-          A special community giveaway is planned.
-
-          Official rules, entry dates, and eligibility
-
-          details will be announced before it opens.
-
-        </p>
-
+        <p>A 3D-printed Deku Shield is the 2,500-subscriber milestone. Entries are not open. Rules and dates will be posted before anyone can enter.</p>
+        <a href="giveaways.html">See the milestone board →</a>
       </div>
-
     </article>
-
   </div>
-
-  <!-- COMMUNITY LINKS -->
 
   <div class="note">
-
-    <strong>
-
-      Episodes and build videos coming soon!
-
-    </strong>
-
-    <p>
-
-      Follow the adventure on YouTube and join
-
-      Venture Squad for future announcements.
-
-      No giveaway entries are being collected yet.
-
-    </p>
-
-    <a class="btn"
-
-       href="https://www.youtube.com/@StevenVsGames"
-
-       target="_blank" rel="noopener noreferrer">
-
-      YOUTUBE
-
-    </a>
-
-    <a class="btn secondary"
-
-       href="https://discord.gg/Z2s77Np"
-
-       target="_blank" rel="noopener noreferrer">
-
-      VENTURE SQUAD DISCORD
-
-    </a>
-
+    <strong>The episodes are on YouTube.</strong>
+    <p>StevenVsGames is posting the Dark Link print and the bounty builds. No giveaway entries are being collected.</p>
+    <a class="btn" href="https://www.youtube.com/@StevenVsGames" target="_blank" rel="noopener noreferrer">YOUTUBE</a>
+    <a class="btn secondary" href="https://discord.gg/Z2s77Np" target="_blank" rel="noopener noreferrer">VENTURE SQUAD DISCORD</a>
   </div>
-
 </section>
-
-<!-- FUTURE TROPHIES -->
 
 <section class="wrap">
-
-  <div class="eyebrow">
-
-    THE COLLECTION GROWS
-
-  </div>
-
+  <div class="eyebrow">THE COLLECTION GROWS</div>
   <h2>Future Bounties</h2>
-
   <div class="grid">
-
-    <div class="slot">
-
-      <strong>?</strong>
-
-      LOCKED TROPHY SLOT
-
-    </div>
-
-    <div class="slot">
-
-      <strong>?</strong>
-
-      LOCKED TROPHY SLOT
-
-    </div>
-
-    <div class="slot">
-
-      <strong>?</strong>
-
-      LOCKED TROPHY SLOT
-
-    </div>
-
+    <div class="slot"><strong>?</strong>LOCKED TROPHY SLOT</div>
+    <div class="slot"><strong>?</strong>LOCKED TROPHY SLOT</div>
+    <div class="slot"><strong>?</strong>LOCKED TROPHY SLOT</div>
   </div>
-
 </section>
-
 </main>
 
-<!-- FOOTER -->
-
-<footer>
-
+<footer class="site-footer">
   <strong>STEVENVSUNIVERSE</strong>
-
-  <p>
-
-    Chase the Challenge. Change the World.
-
-  </p>
-
-  <a href="index.html">
-
-    Return to homepage
-
-  </a>
-
+  <p>Chase the Challenge.</p>
+  <nav class="site-socials" aria-label="Social">
+    <a class="social" href="https://www.youtube.com/@StevenVsGames" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#youtube"></use></svg><span>YouTube</span></a>
+    <a class="social" href="https://www.tiktok.com/@stevenvsgames" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#tiktok"></use></svg><span>TikTok</span></a>
+    <a class="social" href="https://www.instagram.com/stevenvsgames/" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#instagram"></use></svg><span>Instagram</span></a>
+    <a class="social" href="https://x.com/StevenVsTweets" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#x"></use></svg><span>X</span></a>
+    <a class="social" href="https://discord.gg/Z2s77Np" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#discord"></use></svg><span>Discord</span></a>
+  </nav>
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="index.html">Home</a>
+    <a href="games.html">Games</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="mailto:stevenvsbusiness@gmail.com">stevenvsbusiness@gmail.com</a>
+  </nav>
+  <p>© 2026 StevenVsUniverse</p>
 </footer>
-
 </body>
-
 </html>

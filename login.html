@@ -5,7 +5,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Venture Squad | StevenVsGames</title>
+<title>Sign in | StevenVsUniverse</title>
+<meta name="description" content="Sign in to the Venture Squad with Discord to open your StevenVsUniverse Achievement Vault.">
+<link rel="canonical" href="https://stevenplumb.github.io/StevenVsUniverse.github.io/login.html">
+<meta property="og:title" content="Sign in | StevenVsUniverse">
+<meta property="og:description" content="Sign in to the Venture Squad with Discord.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://stevenplumb.github.io/StevenVsUniverse.github.io/login.html">
+<meta property="og:image" content="https://stevenplumb.github.io/StevenVsUniverse.github.io/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Sign in | StevenVsUniverse">
+<meta name="twitter:description" content="Sign in to the Venture Squad with Discord.">
+<meta name="twitter:image" content="https://stevenplumb.github.io/StevenVsUniverse.github.io/assets/og-image.jpg">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#080e1e">
 
 <style>
 * { box-sizing: border-box; }
@@ -18,30 +32,12 @@ body {
   font-family: Arial, sans-serif;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
 }
-
-header {
-  width: 100%;
-  padding: 24px;
-  text-align: center;
-  border-bottom: 2px solid #243451;
-}
-
-.logo {
-  font-size: clamp(26px, 6vw, 42px);
-  font-weight: 900;
-  letter-spacing: -1px;
-}
-
-.red { color: #ff4545; }
-.blue { color: #4596ff; }
-
-header p { color: #aab6cf; }
 
 main {
   width: min(440px, 92%);
-  margin: 65px auto;
+  margin: 48px auto 65px;
 }
 
 .card {
@@ -106,6 +102,8 @@ button:disabled {
   line-height: 1.5;
 }
 
+.status a { color: #9ec4ff; }
+
 .error { color: #ff7777; }
 
 footer {
@@ -118,20 +116,35 @@ footer {
 
 [hidden] { display: none !important; }
 </style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 
 <body>
+<a class="skip-link" href="#content">Skip to content</a>
 
-<header>
-  <div class="logo">
-    <span class="red">STEVEN</span>VS<span class="blue">GAMES</span>
-  </div>
-  <p>CHASE THE CHALLENGE.</p>
+<header class="site-header">
+  <a class="site-brand" href="index.html">STEVEN<span>VS</span>UNIVERSE</a>
+  <nav class="site-nav" aria-label="Primary">
+    <a href="index.html">Home</a>
+    <a href="games.html">Games</a>
+    <a href="bounty-board.html">Bounty Board</a>
+    <a href="venture-squad.html">Venture Squad</a>
+    <a href="achievements.html">Vault</a>
+    <a href="giveaways.html">Giveaways</a>
+    <a href="login.html" aria-current="page">Sign in</a>
+  </nav>
+  <nav class="site-socials" aria-label="Social">
+    <a class="social" href="https://www.youtube.com/@StevenVsGames" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#youtube"></use></svg><span>YouTube</span></a>
+    <a class="social" href="https://www.tiktok.com/@stevenvsgames" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#tiktok"></use></svg><span>TikTok</span></a>
+    <a class="social" href="https://www.instagram.com/stevenvsgames/" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#instagram"></use></svg><span>Instagram</span></a>
+    <a class="social" href="https://x.com/StevenVsTweets" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#x"></use></svg><span>X</span></a>
+    <a class="social" href="https://discord.gg/Z2s77Np" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#discord"></use></svg><span>Discord</span></a>
+  </nav>
 </header>
 
-<main>
+<main id="content">
   <section class="card">
-    <h1>🏆 VENTURE SQUAD HQ</h1>
+    <h1>Sign in</h1>
     <p class="subtitle">
       Join the squad, collect achievements,
       and build your legendary trophy collection.
@@ -147,6 +160,7 @@ footer {
       </button>
       <p class="status">
         Your Discord account is your Venture Squad identity.
+        <a href="privacy.html">Privacy policy</a>
       </p>
     </div>
 
@@ -174,8 +188,23 @@ footer {
   </section>
 </main>
 
-<footer>
-  StevenVsGames • Venture Squad • Chase The Challenge
+<footer class="site-footer">
+  <strong>STEVENVSUNIVERSE</strong>
+  <p>Chase the Challenge.</p>
+  <nav class="site-socials" aria-label="Social">
+    <a class="social" href="https://www.youtube.com/@StevenVsGames" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#youtube"></use></svg><span>YouTube</span></a>
+    <a class="social" href="https://www.tiktok.com/@stevenvsgames" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#tiktok"></use></svg><span>TikTok</span></a>
+    <a class="social" href="https://www.instagram.com/stevenvsgames/" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#instagram"></use></svg><span>Instagram</span></a>
+    <a class="social" href="https://x.com/StevenVsTweets" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#x"></use></svg><span>X</span></a>
+    <a class="social" href="https://discord.gg/Z2s77Np" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#discord"></use></svg><span>Discord</span></a>
+  </nav>
+  <nav class="footer-nav" aria-label="Footer">
+    <a href="index.html">Home</a>
+    <a href="games.html">Games</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="mailto:stevenvsbusiness@gmail.com">stevenvsbusiness@gmail.com</a>
+  </nav>
+  <p>© 2026 StevenVsUniverse</p>
 </footer>
 
 <script>
