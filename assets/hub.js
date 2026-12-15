@@ -22,9 +22,9 @@ var PLANET_FILES = {
     alt: "A floating island with a glowing heart, a house, and a family"
   },
   games: {
-    w: 501,
-    h: 512,
-    alt: "A voxel planet with a game controller, a castle, and a question block"
+    w: 512,
+    h: 453,
+    alt: "A voxel planet with a neon game controller, a trophy, a flag, a treasure chest, and a blue and red ring"
   },
   music: {
     w: 512,
