@@ -75,6 +75,8 @@ var POSE = {
   if (previewAll) {
     var note = document.getElementById("preview-note");
     if (note) note.hidden = false;
+    var scene = document.querySelector(".hero-scene");
+    if (scene) scene.classList.add("is-preview");
   }
 
   var arcRank = { travel: 0, family: 1, games: 2, music: 3, fitness: 4 };
@@ -104,8 +106,8 @@ var POSE = {
     var mid = (count - 1) / 2;
     var dist = Math.abs(index - mid);
     var span = mid === 0 ? 1 : mid;
-    /* Center of the arc sits highest. Ends stay above the head, just lower. */
-    var lift = count === 1 ? 0 : -Math.round((1 - dist / span) * 34);
+    /* Center of the arc sits a little higher. Kept shallow so it stays under the preview line. */
+    var lift = count === 1 ? 0 : -Math.round((1 - dist / span) * 10);
     planet.style.setProperty("--lift", lift + "px");
     planet.style.setProperty("--i", String(index));
     planet.dataset.side = index < mid - 0.01 ? "left" : index > mid + 0.01 ? "right" : "center";
@@ -172,10 +174,10 @@ var POSE = {
 
 /* Head look.
    Hover or keyboard focus on a planet looks toward that planet:
-   left uses the ooh photo, right mirrors it, center uses the laugh
-   photo (looking straight up). A small move toward the planet takes
-   about 250ms. With nothing hovered, the pointer still tilts the head.
-   Reduced motion only swaps the photo, with no tilt or move. */
+   left uses the ooh photo, right mirrors it, and the center uses the
+   same ooh photo with no mirror, so looking straight up is always that face.
+   Choosing a planet glides it to the middle of the arc. Reduced motion
+   only swaps the photo, then opens a live link immediately. */
 (function () {
   var tilt = document.getElementById("head-tilt");
   var portrait = document.getElementById("portrait");
@@ -209,26 +211,96 @@ var POSE = {
     if (!planet || poseLocked) return;
     gazing = planet;
     var side = planet.dataset.side || "center";
-    if (side === "right") {
-      setPose("ooh");
-      setMirror(true);
-    } else if (side === "left") {
-      setPose("ooh");
-      setMirror(false);
-    } else {
-      setPose("laugh");
-      setMirror(false);
-    }
+    setPose("ooh");
+    setMirror(side === "right");
 
     if (reduce) return;
+
+    tilt.classList.add("is-gazing");
+    if (side === "center") {
+      tilt.style.transform = "translateY(-4px)";
+      return;
+    }
 
     var planetBox = planet.getBoundingClientRect();
     var headBox = portrait.getBoundingClientRect();
     var dx = (planetBox.left + planetBox.width / 2) - (headBox.left + headBox.width / 2);
     var rot = Math.max(-7, Math.min(7, dx / 90));
     var tx = Math.max(-22, Math.min(22, dx / 28));
-    tilt.classList.add("is-gazing");
     tilt.style.transform = "translate(" + tx.toFixed(1) + "px, -8px) rotate(" + rot.toFixed(2) + "deg)";
+  }
+
+  function lookStraightUp() {
+    gazing = null;
+    setMirror(false);
+    setPose("ooh");
+    if (reduce) {
+      tilt.classList.remove("is-gazing");
+      tilt.style.transform = "";
+      return;
+    }
+    tilt.classList.add("is-gazing");
+    tilt.style.transform = "translateY(-4px)";
+  }
+
+  function restorePlanets() {
+    var row = document.getElementById("planets");
+    if (row) row.classList.remove("is-choosing");
+    document.querySelectorAll(".planet").forEach(function (item) {
+      item.classList.remove("is-chosen");
+      item.style.transform = "";
+      item.style.opacity = "";
+      item.style.zIndex = "";
+      item.style.pointerEvents = "";
+    });
+    poseLocked = false;
+    clearGaze();
+  }
+
+  function choosePlanet(planet) {
+    if (!planet || poseLocked) return;
+    var liveLink = planet.tagName === "A" && planet.getAttribute("href");
+    poseLocked = true;
+
+    if (reduce) {
+      lookStraightUp();
+      if (liveLink) window.location.href = planet.href;
+      else poseLocked = false;
+      return;
+    }
+
+    var row = document.getElementById("planets");
+    var rowBox = row.getBoundingClientRect();
+    var targetX = rowBox.left + rowBox.width / 2;
+    var centerPlanet = row.querySelector('[data-side="center"]') || planet;
+    var centerBox = centerPlanet.getBoundingClientRect();
+    var targetY = centerBox.top;
+
+    if (row) row.classList.add("is-choosing");
+    document.querySelectorAll(".planet").forEach(function (item) {
+      if (item === planet) {
+        var box = item.getBoundingClientRect();
+        var dx = targetX - (box.left + box.width / 2);
+        var dy = targetY - box.top;
+        var lift = parseFloat(getComputedStyle(item).getPropertyValue("--lift")) || 0;
+        item.classList.add("is-chosen");
+        item.style.zIndex = "6";
+        item.style.transform = "translate(" + dx.toFixed(1) + "px, " + (lift + dy).toFixed(1) + "px)";
+      } else {
+        item.style.pointerEvents = "none";
+        item.style.opacity = "0";
+        item.style.transform = "translateY(var(--lift, 0px)) scale(0.68)";
+      }
+    });
+
+    window.setTimeout(lookStraightUp, 520);
+    window.setTimeout(function () {
+      if (liveLink) {
+        window.location.href = planet.href;
+        return;
+      }
+      restorePlanets();
+    }, 1280);
   }
 
   var targetX = 0;
@@ -276,24 +348,19 @@ var POSE = {
       clearGaze();
     });
     planets.addEventListener("click", function (event) {
-      var link = event.target.closest("a.planet");
-      if (!link) return;
+      var planet = event.target.closest(".planet");
+      if (!planet) return;
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      if (event.button !== 0) return;
+      if (typeof event.button === "number" && event.button !== 0) return;
       event.preventDefault();
-      poseLocked = true;
-      gazing = null;
-      setMirror(false);
-      tilt.classList.remove("is-gazing");
-      if (!reduce) tilt.style.transform = "translateY(-6px)";
-      setPose(POSE.activate);
-      window.setTimeout(function () {
-        if (link.target === "_blank") {
-          window.open(link.href, "_blank", "noopener");
-        } else {
-          window.location.href = link.href;
-        }
-      }, reduce ? 280 : 480);
+      choosePlanet(planet);
+    });
+    planets.addEventListener("keydown", function (event) {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      var planet = event.target.closest(".planet");
+      if (!planet) return;
+      event.preventDefault();
+      choosePlanet(planet);
     });
   }
 
