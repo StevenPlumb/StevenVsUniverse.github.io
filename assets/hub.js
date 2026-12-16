@@ -118,6 +118,7 @@ var POSE = {
     var mid = (count - 1) / 2;
     planet.style.setProperty("--i", String(index));
     planet.dataset.side = index < mid - 0.01 ? "left" : index > mid + 0.01 ? "right" : "center";
+    planet.dataset.slot = index === 0 || index === count - 1 ? "outer" : Math.abs(index - mid) < 0.01 ? "top" : "inner";
 
     var artInfo = PLANET_FILES[category.id];
     var art = document.createElement("span");
@@ -348,23 +349,23 @@ var POSE = {
 })();
 
 /* Head look.
-   Hover or keyboard focus on a planet swaps the photo toward that planet:
-   left uses the ooh photo, right mirrors it, and the center uses the
-   straight-up photo. The head itself does not tilt or follow the cursor.
-   Choosing a planet glides it to the top of the arch and shows steven-up.
+   Hover or keyboard focus swaps the photo by the planet's place on the arch:
+   the outer ends use the think photo, the inner planets use ooh, and the
+   top uses the straight-up photo. Each side is mirrored so he looks that way.
+   The head does not tilt. A click glides the planet to the top and shows
+   steven-up. Idle stays on the ooh photo.
    Reduced motion only swaps the photo, then opens a live link immediately.
 
    FACE is where the nose / between the eyes sits, as a fraction of each
    photo's width. The cutouts are asymmetric, so the portrait shifts until
    that point is on the arch's center line. */
 (function () {
-  var FACE = { ooh: 0.575, up: 0.58, think: 0.47 };
+  var FACE = { ooh: 0.575, up: 0.58, think: 0.53 };
   var tilt = document.getElementById("head-tilt");
   var portrait = document.getElementById("portrait");
   if (!tilt || !portrait) return;
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   var poses = portrait.querySelectorAll(".pose");
   var current = "ooh";
   var mirrored = false;
@@ -399,18 +400,42 @@ var POSE = {
     img.decoding = "async";
   });
 
+  /* Outer / inner / top come from where the planet sits, not its name. */
+  function placeOnArc(planet) {
+    var nodes = Array.prototype.slice.call(document.querySelectorAll("#planets .planet"));
+    var boxes = nodes.map(function (node) {
+      var rect = node.getBoundingClientRect();
+      return { node: node, x: rect.left + rect.width / 2, y: rect.top };
+    });
+    boxes.sort(function (a, b) { return a.x - b.x; });
+    var index = 0;
+    var top = boxes[0];
+    for (var i = 0; i < boxes.length; i++) {
+      if (boxes[i].node === planet) index = i;
+      if (boxes[i].y < top.y) top = boxes[i];
+    }
+    if (top.node === planet) return { slot: "top", side: "center" };
+    var side = index < (boxes.length - 1) / 2 ? "left" : "right";
+    var slot = index === 0 || index === boxes.length - 1 ? "outer" : "inner";
+    return { slot: slot, side: side };
+  }
+
   function lookAtPlanet(planet) {
     if (!planet || poseLocked) return;
     gazing = planet;
-    var side = planet.dataset.side || "center";
-    if (side === "center") {
+    var place = placeOnArc(planet);
+    if (place.slot === "top") {
       setPose("up");
       setMirror(false);
-    } else {
-      setPose("ooh");
-      setMirror(side === "right");
+      return;
     }
-
+    if (place.slot === "outer") {
+      setPose("think");
+      setMirror(place.side === "left");
+      return;
+    }
+    setPose("ooh");
+    setMirror(place.side === "right");
   }
 
   function lookStraightUp() {
@@ -531,16 +556,5 @@ var POSE = {
       event.preventDefault();
       choosePlanet(planet);
     });
-  }
-
-  if (!reduce && !finePointer) {
-    var cycle = [POSE.idle, POSE.pointerRight];
-    var step = 0;
-    window.setInterval(function () {
-      if (poseLocked || gazing || document.hidden) return;
-      step = (step + 1) % cycle.length;
-      setMirror(false);
-      setPose(cycle[step]);
-    }, 4200);
   }
 })();
