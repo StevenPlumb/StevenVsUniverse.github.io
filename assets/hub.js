@@ -362,7 +362,8 @@ var POSE = {
    photo's width. The cutouts are asymmetric, so the portrait shifts until
    that point is on the arch's center line. */
 (function () {
-  var FACE = { ooh: 0.575, up: 0.58, think: 0.53, side: 0.44 };
+  /* Side uses the cheek (midway from nose tip to the ear), not the nose. */
+  var FACE = { ooh: 0.575, up: 0.58, think: 0.53, side: 0.68 };
   var tilt = document.getElementById("head-tilt");
   var portrait = document.getElementById("portrait");
   if (!tilt || !portrait) return;
@@ -376,7 +377,8 @@ var POSE = {
 
   function applyFace() {
     var fraction = FACE[current] || 0.5;
-    if (mirrored) fraction = 1 - fraction;
+    /* Side is flipped around its own cheek point, so the anchor stays put. */
+    if (mirrored && current !== "side") fraction = 1 - fraction;
     portrait.style.setProperty("--face", fraction.toFixed(4));
   }
 

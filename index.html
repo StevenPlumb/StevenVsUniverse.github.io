@@ -157,6 +157,15 @@ body.hub-page *::after {
   pointer-events: none;
 }
 
+/* The side photo is a closer crop. Shrink it and drop it so the head
+   matches the other poses and the hoodie still leaves the frame. */
+.pose[data-pose="side"] {
+  --side-y: 12%;
+  --side-s: 0.7;
+  transform-origin: 68% 0;
+  transform: translateY(var(--side-y)) scale(var(--side-s));
+}
+
 .pose.is-on { opacity: 1; }
 
 .planet {
@@ -240,9 +249,17 @@ body.hub-page *::after {
 }
 
 .portrait.is-mirrored .pose[data-pose="ooh"],
-.portrait.is-mirrored .pose[data-pose="think"],
-.portrait.is-mirrored .pose[data-pose="side"] {
+.portrait.is-mirrored .pose[data-pose="think"] {
   transform: scaleX(-1);
+}
+
+.portrait.is-mirrored .pose[data-pose="side"] {
+  transform-origin: 68% 0;
+  transform: translateY(var(--side-y)) scale(var(--side-s)) scaleX(-1);
+}
+
+@media (max-width: 700px) {
+  .pose[data-pose="side"] { --side-y: 0%; --side-s: 0.72; }
 }
 
 .visually-hidden {
