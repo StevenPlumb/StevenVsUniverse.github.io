@@ -6,7 +6,8 @@
 
    POSE maps a moment to a photo. Change the names to retarget them.
    Photos live in assets/ and are stacked in index.html (data-pose).
-     ooh   = steven-ooh.webp    looking up-left, lips pursed
+     ooh   = steven-ooh.webp    idle, looking up-left, lips pursed
+     side  = steven-side.webp   inner planets, looking sideways, ooh mouth
      up    = steven-up.webp     facing camera, looking straight up
      think = steven-think.webp  looking up-right, hand on chin
 */
@@ -350,8 +351,9 @@ var POSE = {
 
 /* Head look.
    Hover or keyboard focus swaps the photo by the planet's place on the arch:
-   the outer ends use the think photo, the inner planets use ooh, and the
-   top uses the straight-up photo. Each side is mirrored so he looks that way.
+   the outer ends use the think photo, the inner planets use the side
+   photo, and the top uses the straight-up photo. Each side is mirrored
+   so he looks that way. Idle stays on steven-ooh.webp.
    The head does not tilt. A click glides the planet to the top and shows
    steven-up. Idle stays on the ooh photo.
    Reduced motion only swaps the photo, then opens a live link immediately.
@@ -360,7 +362,7 @@ var POSE = {
    photo's width. The cutouts are asymmetric, so the portrait shifts until
    that point is on the arch's center line. */
 (function () {
-  var FACE = { ooh: 0.575, up: 0.58, think: 0.53 };
+  var FACE = { ooh: 0.575, up: 0.58, think: 0.53, side: 0.44 };
   var tilt = document.getElementById("head-tilt");
   var portrait = document.getElementById("portrait");
   if (!tilt || !portrait) return;
@@ -434,7 +436,7 @@ var POSE = {
       setMirror(place.side === "left");
       return;
     }
-    setPose("ooh");
+    setPose("side");
     setMirror(place.side === "right");
   }
 
