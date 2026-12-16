@@ -348,10 +348,10 @@ var POSE = {
 })();
 
 /* Head look.
-   Hover or keyboard focus on a planet looks toward that planet:
+   Hover or keyboard focus on a planet swaps the photo toward that planet:
    left uses the ooh photo, right mirrors it, and the center uses the
-   same ooh photo with no mirror, so looking straight up is always that face.
-   Choosing a planet glides it to the top of the arch (the Games spot).
+   straight-up photo. The head itself does not tilt or follow the cursor.
+   Choosing a planet glides it to the top of the arch and shows steven-up.
    Reduced motion only swaps the photo, then opens a live link immediately.
 
    FACE is where the nose / between the eyes sits, as a fraction of each
@@ -411,33 +411,12 @@ var POSE = {
       setMirror(side === "right");
     }
 
-    if (reduce) return;
-
-    tilt.classList.add("is-gazing");
-    if (side === "center") {
-      tilt.style.transform = "translateY(-4px)";
-      return;
-    }
-
-    var planetBox = planet.getBoundingClientRect();
-    var headBox = portrait.getBoundingClientRect();
-    var dx = (planetBox.left + planetBox.width / 2) - (headBox.left + headBox.width / 2);
-    var rot = Math.max(-7, Math.min(7, dx / 90));
-    var tx = Math.max(-22, Math.min(22, dx / 28));
-    tilt.style.transform = "translate(" + tx.toFixed(1) + "px, -8px) rotate(" + rot.toFixed(2) + "deg)";
   }
 
   function lookStraightUp() {
     gazing = null;
     setMirror(false);
     setPose("up");
-    if (reduce) {
-      tilt.classList.remove("is-gazing");
-      tilt.style.transform = "";
-      return;
-    }
-    tilt.classList.add("is-gazing");
-    tilt.style.transform = "translateY(-4px)";
   }
 
   function restorePlanets() {
@@ -504,21 +483,10 @@ var POSE = {
     }, 1500);
   }
 
-  var targetX = 0;
-  var targetY = 0;
-  var currentX = 0;
-  var currentY = 0;
-
   function clearGaze() {
     if (poseLocked) return;
     gazing = null;
     setMirror(false);
-    tilt.classList.remove("is-gazing");
-    targetX = 0;
-    targetY = 0;
-    currentX = 0;
-    currentY = 0;
-    if (!reduce) tilt.style.transform = "";
     setPose(POSE.idle);
   }
 
@@ -565,54 +533,14 @@ var POSE = {
     });
   }
 
-  if (reduce || !finePointer) {
-    if (!reduce && !finePointer) {
-      var cycle = [POSE.idle, POSE.pointerRight];
-      var step = 0;
-      window.setInterval(function () {
-        if (poseLocked || gazing || document.hidden) return;
-        step = (step + 1) % cycle.length;
-        setMirror(false);
-        setPose(cycle[step]);
-      }, 4200);
-    }
-    return;
+  if (!reduce && !finePointer) {
+    var cycle = [POSE.idle, POSE.pointerRight];
+    var step = 0;
+    window.setInterval(function () {
+      if (poseLocked || gazing || document.hidden) return;
+      step = (step + 1) % cycle.length;
+      setMirror(false);
+      setPose(cycle[step]);
+    }, 4200);
   }
-
-  var maxTilt = 6;
-
-  window.addEventListener("pointermove", function (event) {
-    if (event.pointerType === "touch" || poseLocked || gazing) return;
-    var rect = portrait.getBoundingClientRect();
-    var nx = (event.clientX - (rect.left + rect.width / 2)) / (rect.width * 0.75);
-    var ny = (event.clientY - (rect.top + rect.height * 0.32)) / (rect.height * 0.75);
-    nx = Math.max(-1, Math.min(1, nx));
-    ny = Math.max(-1, Math.min(1, ny));
-    targetY = nx * maxTilt;
-    targetX = -ny * maxTilt * 0.55;
-    setMirror(false);
-    if (nx > 0.12) setPose(POSE.pointerRight);
-    else setPose(POSE.pointerLeft);
-  });
-
-  window.addEventListener("pointerout", function (event) {
-    if (event.relatedTarget || poseLocked || gazing) return;
-    targetX = 0;
-    targetY = 0;
-    setMirror(false);
-    setPose(POSE.idle);
-  });
-
-  function frame() {
-    if (!gazing && !poseLocked) {
-      currentX += (targetX - currentX) * 0.12;
-      currentY += (targetY - currentY) * 0.12;
-      if (Math.abs(currentX) < 0.02) currentX = 0;
-      if (Math.abs(currentY) < 0.02) currentY = 0;
-      tilt.style.transform = "rotateX(" + currentX.toFixed(2) + "deg) rotateY(" + currentY.toFixed(2) + "deg)";
-    }
-    window.requestAnimationFrame(frame);
-  }
-
-  window.requestAnimationFrame(frame);
 })();
