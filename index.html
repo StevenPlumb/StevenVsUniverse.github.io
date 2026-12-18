@@ -157,6 +157,15 @@ body.hub-page *::after {
   pointer-events: none;
 }
 
+/* The side photo is a closer crop. Shrink it and drop it so the head
+   matches the other poses and the hoodie still leaves the frame. */
+.pose[data-pose="side"] {
+  --side-y: 12%;
+  --side-s: 0.7;
+  transform-origin: 68% 0;
+  transform: translateY(var(--side-y)) scale(var(--side-s));
+}
+
 .pose.is-on { opacity: 1; }
 
 .planet {
@@ -239,12 +248,18 @@ body.hub-page *::after {
   transform: scale(1.08);
 }
 
-.portrait.is-mirrored .pose[data-pose="ooh"] {
+.portrait.is-mirrored .pose[data-pose="ooh"],
+.portrait.is-mirrored .pose[data-pose="think"] {
   transform: scaleX(-1);
 }
 
-.head-tilt.is-gazing {
-  transition: transform 250ms ease;
+.portrait.is-mirrored .pose[data-pose="side"] {
+  transform-origin: 68% 0;
+  transform: translateY(var(--side-y)) scale(var(--side-s)) scaleX(-1);
+}
+
+@media (max-width: 700px) {
+  .pose[data-pose="side"] { --side-y: 0%; --side-s: 0.72; }
 }
 
 .visually-hidden {
@@ -425,7 +440,6 @@ html.hub-intro .planet {
   }
 
   .pose { transition: none; }
-  .head-tilt { transform: none !important; }
 
   .planet-art,
   .planet-art img {
@@ -504,6 +518,7 @@ html.hub-intro .planet {
           <img class="pose is-on" data-pose="ooh" src="assets/steven-ooh.webp" alt="Steven, host of StevenVsUniverse" width="690" height="760">
           <img class="pose" data-pose="up" src="assets/steven-up.webp" alt="" width="690" height="760" aria-hidden="true">
           <img class="pose" data-pose="think" src="assets/steven-think.webp" alt="" width="676" height="760" aria-hidden="true">
+          <img class="pose" data-pose="side" src="assets/steven-side.webp" alt="" width="690" height="760" aria-hidden="true">
         </div>
       </div>
     </div>
