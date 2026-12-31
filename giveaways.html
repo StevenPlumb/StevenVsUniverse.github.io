@@ -7,16 +7,16 @@
 <meta name="theme-color" content="#080e1e">
 
 <title>Giveaway Center | StevenVsUniverse</title>
-<meta name="description" content="Zelda subscriber milestones for StevenVsGames, from the Navi goal to the Kokiri Sword. The Navi goal has been reached. Entries are not open.">
+<meta name="description" content="Zelda subscriber milestones for StevenVsGames, from the Navi goal to the Kokiri Sword. The Navi and Encased Heart goals have been reached. The Ocarina (1,500) is next. Entries are not open.">
 <link rel="canonical" href="https://stevenplumb.github.io/StevenVsUniverse.github.io/giveaways.html">
 <meta property="og:title" content="Giveaway Center | StevenVsUniverse">
-<meta property="og:description" content="Zelda subscriber milestones for StevenVsGames. The Navi goal has been reached. Entries are not open.">
+<meta property="og:description" content="Zelda subscriber milestones for StevenVsGames. The Navi and Encased Heart goals have been reached. The Ocarina (1,500) is next. Entries are not open.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://stevenplumb.github.io/StevenVsUniverse.github.io/giveaways.html">
 <meta property="og:image" content="https://stevenplumb.github.io/StevenVsUniverse.github.io/assets/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Giveaway Center | StevenVsUniverse">
-<meta name="twitter:description" content="Zelda subscriber milestones for StevenVsGames. The Navi goal has been reached. Entries are not open.">
+<meta name="twitter:description" content="Zelda subscriber milestones for StevenVsGames. The Navi and Encased Heart goals have been reached. The Ocarina (1,500) is next. Entries are not open.">
 <meta name="twitter:image" content="https://stevenplumb.github.io/StevenVsUniverse.github.io/assets/og-image.jpg">
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -494,7 +494,7 @@ footer {
     </article>
 
     <!-- ENCASED HEART -->
-    <article class="milestone" data-goal="1000">
+    <article class="milestone" data-goal="1000" data-milestone="encased-heart">
       <div class="prize-icon">
         <img
           src="./encased-heart.webp"
@@ -515,10 +515,10 @@ footer {
       </div>
 
       <div class="progress-label">
-        Loading progress...
+        Goal reached
       </div>
 
-      <span class="milestone-status">CHECKING...</span>
+      <span class="milestone-status">GOAL REACHED</span>
     </article>
 
     <!-- OCARINA -->
@@ -950,6 +950,8 @@ async function updateSubscriberTracker() {
         "Subscriber data loaded";
     }
 
+    let nextMilestoneAssigned = false;
+
     document.querySelectorAll(".milestone").forEach(card => {
       const goal = Number(card.dataset.goal);
 
@@ -966,27 +968,20 @@ async function updateSubscriberTracker() {
 
       fill.style.width = percent + "%";
 
-      label.textContent =
-        rounded + "% toward " +
-        goal.toLocaleString("en-US");
-
       if (count >= goal) {
         card.classList.add("reached");
         status.textContent = "GOAL REACHED";
-        if (card.dataset.milestone === "navi") {
-          label.textContent = "Goal reached";
-        } else {
-          label.textContent =
-            rounded + "% toward " +
-            goal.toLocaleString("en-US");
-        }
+        label.textContent = "Goal reached";
       } else {
         card.classList.remove("reached");
-        status.textContent = "IN PROGRESS";
-        if (card.dataset.milestone === "navi") {
-          label.textContent =
-            rounded + "% toward " +
-            goal.toLocaleString("en-US");
+        label.textContent =
+          rounded + "% toward " +
+          goal.toLocaleString("en-US");
+        if (!nextMilestoneAssigned) {
+          status.textContent = "UP NEXT";
+          nextMilestoneAssigned = true;
+        } else {
+          status.textContent = "IN PROGRESS";
         }
       }
     });
@@ -1000,7 +995,10 @@ async function updateSubscriberTracker() {
       "Could not load the latest count. Please check back later.";
 
     document.querySelectorAll(".milestone").forEach(card => {
-      if (card.dataset.milestone === "navi") {
+      if (
+        card.dataset.milestone === "navi" ||
+        card.dataset.milestone === "encased-heart"
+      ) {
         card.classList.add("reached");
         card.querySelector(".progress-label").textContent = "Goal reached";
         card.querySelector(".milestone-status").textContent = "GOAL REACHED";
